@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="az">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Dərslik — Part 2: Box Model, Rənglər, Arxa Plan, Kölgələr</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Sora:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg: #05070a;
+            --s1: #0b0e14;
+            --s2: #141922;
+            --s3: #1c2533;
+            --border: #1e293b;
+            --a1: #0ea5e9;
+            --a2: #8b5cf6;
+            --a3: #10b981;
+            --a4: #f59e0b;
+            --a5: #ef4444;
+            --text: #f8fafc;
+            --t2: #94a3b8;
+            --t3: #475569;
+            --sw: 300px
+        }
+
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            font-family: 'Sora', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            display: flex;
+            min-height: 100vh
+        }
+
+        #sb {
+            width: var(--sw);
+            min-height: 100vh;
+            background: var(--s1);
+            border-right: 1px solid var(--border);
+            position: fixed;
+            top: 0;
+            left: 0;
+            overflow-y: auto;
+            z-index: 100
+        }
+
+        .sb-top {
+            padding: 24px 20px;
+            border-bottom: 1px solid var(--border);
+            background: var(--s1);
+            position: sticky;
+            top: 0;
+            z-index: 10
+        }
+
+        .sb-logo {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 15px;
+            font-weight: 800;
+            color: var(--a1);
+            display: flex;
+            align-items: center;
+            gap: 8px
+        }
+
+        .sb-logo span {
+            color: var(--text)
+        }
+
+        .nc {
+            padding: 12px 0
+        }
+
+        .nc-t {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--t3);
+            padding: 0 20px;
+            margin-bottom: 6px;
+            font-weight: 700
+        }
+
+        .nl {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 7px 20px;
+            color: var(--t2);
+            text-decoration: none;
+            font-size: 13px;
+            border-left: 3px solid transparent;
+            transition: 0.2s
+        }
+
+        .nl:hover {
+            color: var(--text);
+            background: var(--s2);
+            border-left-color: var(--a1)
+        }
+
+        .nl.active {
+            color: var(--a1);
+            background: rgba(14, 165, 233, 0.08);
+            border-left-color: var(--a1);
+            font-weight: 600
+        }
+
+        .nn {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            color: var(--t3);
+            width: 20px
+        }
+
+        #main {
+            margin-left: var(--sw);
+            flex: 1;
+            padding-bottom: 120px
+        }
+
+        .hero {
+            padding: 70px 60px 50px;
+            border-bottom: 1px solid var(--border);
+            background: radial-gradient(circle at 80% 20%, rgba(14, 165, 233, 0.12), transparent 50%), var(--bg)
+        }
+
+        .h-tag {
+            display: inline-block;
+            padding: 4px 14px;
+            background: rgba(14, 165, 233, 0.1);
+            border: 1px solid rgba(14, 165, 233, 0.25);
+            color: var(--a1);
+            font-size: 11px;
+            font-weight: 700;
+            border-radius: 100px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 16px
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            font-weight: 900;
+            letter-spacing: -2.5px;
+            line-height: 1.05;
+            margin-bottom: 14px
+        }
+
+        .hero h1 em {
+            font-style: normal;
+            color: var(--a1)
+        }
+
+        .hero p {
+            font-size: 17px;
+            color: var(--t2);
+            max-width: 620px;
+            line-height: 1.7;
+            font-weight: 300
+        }
+
+        .content {
+            padding: 0 60px
+        }
+
+        .sec {
+            padding: 60px 0 30px;
+            border-bottom: 1px solid var(--border)
+        }
+
+        .sec-num {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            color: var(--a1);
+            margin-bottom: 10px;
+            display: block;
+            font-weight: 700
+        }
+
+        .sec h2 {
+            font-size: 30px;
+            font-weight: 900;
+            letter-spacing: -1px;
+            margin-bottom: 16px
+        }
+
+        .p {
+            font-size: 15.5px;
+            color: var(--t2);
+            line-height: 1.85;
+            margin-bottom: 18px;
+            max-width: 780px
+        }
+
+        .p strong {
+            color: var(--text)
+        }
+
+        .p code {
+            background: var(--s2);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 13px;
+            color: var(--a4)
+        }
+
+        .info {
+            background: var(--s1);
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--a1);
+            border-radius: 10px;
+            padding: 20px 24px;
+            margin: 20px 0
+        }
+
+        .info-t {
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            color: var(--a1);
+            margin-bottom: 6px;
+            letter-spacing: 1px
+        }
+
+        .info p {
+            font-size: 14.5px;
+            color: var(--t2);
+            line-height: 1.7
+        }
+
+        .warn {
+            background: rgba(245, 158, 11, 0.04);
+            border: 1px solid rgba(245, 158, 11, 0.15);
+            border-left: 4px solid var(--a4);
+            border-radius: 10px;
+            padding: 20px 24px;
+            margin: 20px 0
+        }
+
+        .warn-t {
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            color: var(--a4);
+            margin-bottom: 6px;
+            letter-spacing: 1px
+        }
+
+        .warn p {
+            font-size: 14.5px;
+            color: var(--t2);
+            line-height: 1.7
+        }
+
+        .code-box {
+            background: #080b11;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 20px 0
+        }
+
+        .code-h {
+            padding: 10px 18px;
+            background: var(--s2);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border)
+        }
+
+        .code-t {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            color: var(--t3);
+            text-transform: uppercase;
+            letter-spacing: 1px
+        }
+
+        .cbtn {
+            background: var(--s3);
+            border: 1px solid var(--border);
+            color: var(--t2);
+            font-size: 10px;
+            padding: 3px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: 0.2s
+        }
+
+        .cbtn:hover {
+            background: var(--a1);
+            color: #fff;
+            border-color: var(--a1)
+        }
+
+        pre {
+            padding: 20px 22px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 13.5px;
+            line-height: 1.75;
+            overflow-x: auto
+        }
+
+        .k {
+            color: #c084fc
+        }
+
+        .p2 {
+            color: #fbbf24
+        }
+
+        .v {
+            color: #38bdf8
+        }
+
+        .cm {
+            color: #475569;
+            font-style: italic
+        }
+
+        .tg {
+            color: #86efac
+        }
+
+        .str {
+            color: #fda4af
+        }
+
+        .preview {
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 20px 0
+        }
+
+        .pv-h {
+            padding: 8px 16px;
+            background: var(--s2);
+            font-size: 10px;
+            color: var(--a3);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 1px solid var(--border)
+        }
+
+        .pv-b {
+            padding: 30px;
+            background: #fff;
+            color: #333;
+            min-height: 60px
+        }
+
+        #prog {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--a1), var(--a3));
+            z-index: 1000;
+            width: 0
+        }
+    </style>
+</head>
+
+<body>
+    <div id="prog"></div>
+    <nav id="sb">
+        <div class="sb-top">
+            <div class="sb-logo">
+                <svg width="22" height="22" viewBox="0 0 100 100" fill="none">
+                    <rect width="100" height="100" rx="22" fill="#0ea5e9" />
+                    <path d="M30 30H70V42H42V58H70V70H30V30Z" fill="white" />
+                </svg>
+                <span>CSS Dərslik</span>
+            </div>
+        </div>
+        <div class="nc">
+            <div class="nc-t">Kurs Planı</div>
+            <a class="nl" href="index1.html"><span class="nn">01</span>CSS nədir? Əsaslar</a>
+            <a class="nl active" href="index2.html"><span class="nn">02</span>Box Model & Rənglər</a>
+            <a class="nl" href="index3.html"><span class="nn">03</span>Şrift, Ölçü, Dəyişən</a>
+            <a class="nl" href="index4.html"><span class="nn">04</span>Display, Position, Flex</a>
+            <a class="nl" href="index5.html"><span class="nn">05</span>Grid & Animasiya</a>
+        </div>
+        <div class="nc">
+            <div class="nc-t">Bu Hissədə</div>
+            <a class="nl" href="#s1"><span class="nn">·</span>Width & Height</a>
+            <a class="nl" href="#s2"><span class="nn">·</span>Margin (Xarici boşluq)</a>
+            <a class="nl" href="#s3"><span class="nn">·</span>Padding (Daxili boşluq)</a>
+            <a class="nl" href="#s4"><span class="nn">·</span>Border (Çərçivə)</a>
+            <a class="nl" href="#s5"><span class="nn">·</span>Box Model nədir?</a>
+            <a class="nl" href="#s6"><span class="nn">·</span>Rənglər (HEX, RGB)</a>
+            <a class="nl" href="#s7"><span class="nn">·</span>Background (Arxa plan)</a>
+            <a class="nl" href="#s8"><span class="nn">·</span>Gradient (Keçid)</a>
+            <a class="nl" href="#s9"><span class="nn">·</span>Box-Shadow (Kölgə)</a>
+            <a class="nl" href="#s10"><span class="nn">·</span>Border-Radius</a>
+        </div>
+    </nav>
+
+    <main id="main">
+        <div class="hero">
+            <div class="h-tag">Part 2 / 5 — Vizual</div>
+            <h1>Box Model, Rənglər və <em>Estetika</em></h1>
+            <p>Bu hissədə elementlərin ölçülərini, boşluqlarını, rənglərini, arxa planlarını və vizual effektləri
+                öyrənəcəksiniz.</p>
+        </div>
+
+        <div class="content">
+
+            <div class="sec" id="s1">
+                <span class="sec-num">BÖLMƏ 01</span>
+                <h2>Width (En) & Height (Hündürlük)</h2>
+                <p class="p"><code>width</code> elementin genişliyini, <code>height</code> isə hündürlüyünü təyin edir.
+                    Dəyərlər piksel (px), faiz (%) və ya digər vahidlərlə verilə bilər.</p>
+                <div class="code-box">
+                    <div class="code-h"><span class="code-t">Ölçü təyini</span><button class="cbtn"
+                            onclick="cp(this)">copy</button></div>
+                    <pre><span class="k">.qutu</span> {
+  <span class="p2">width</span>: <span class="v">300px</span>;       <span class="cm">/* Eni 300 piksel */</span>
+  <span class="p2">height</span>: <span class="v">200px</span>;      <span class="cm">/* Hündürlüyü 200 piksel */</span>
+  <span class="p2">background</span>: <span class="v">lightblue</span>;
+}
+
+<span class="k">.tam-en</span> {
+  <span class="p2">width</span>: <span class="v">100%</span>;        <span class="cm">/* Ata elementin bütün enini tutur */</span>
+  <span class="p2">height</span>: <span class="v">150px</span>;
+  <span class="p2">background</span>: <span class="v">lightyellow</span>;
+}</pre>
+                </div>
+                <div class="preview">
+                    <div class="pv-h">👁 Nəticə</div>
+                    <div class="pv-b">
+                        <div
+                            style="width:300px; height:80px; background:lightblue; margin-bottom:10px; display:flex;align-items:center;justify-content:center;font-size:13px">
+                            300px × 80px</div>
+                        <div
+                            style="width:100%; height:50px; background:lightyellow; display:flex;align-items:center;justify-content:center;font-size:13px">
+                            100% en</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sec" id="s2">
+                <span class="sec-num">BÖLMƏ 02</span>
+                <h2>Margin — Xarici Boşluq</h2>
+                <p class="p"><code>margin</code> elementin <strong>xarici</strong> tərəfindəki boşluqdur — elementi
+                    digər elementlərdən uzaqlaşdırır.</p>
+                <div class="code-box">
+                    <div class="code-h"><span class="code-t">Margin nümunələri</span><button class="cbtn"
+                            onclick="cp(this)">copy</button></div>
+                    <pre><span class="k">.qutu</span> {
+  <span class="p2">margin-top</span>: <span class="v">20px</span>;      <span class="cm">/* Yuxarıdan 20px boşluq */</span>
+  <span class="p2">margin-right</span>: <span class="v">10px</span>;    <span class="cm">/* Sağdan 10px */</span>
+  <span class="p2">margin-bottom</span>: <span class="v">20px</span>;   <span class="cm">/* Aşağıdan 20px */</span>
+  <span class="p2">margin-left</span>: <span class="v">10px</span>;     <span class="cm">/* Soldan 10px */</span>
+}
+
+<span class="cm">/* Qısaltma: 4 tərəf birlikdə */</span>
+<span class="k">.qutu2</span> {
+  <span class="p2">margin</span>: <span class="v">20px</span>;           <span class="cm">/* Hər 4 tərəfdən 20px */</span>
+}
+
+<span class="cm">/* Qısaltma: yuxarı-aşağı / sağ-sol */</span>
+<span class="k">.qutu3</span> {
+  <span class="p2">margin</span>: <span class="v">20px 10px</span>;      <span class="cm">/* Yuxarı-aşağı 20px, sağ-sol 10px */</span>
+}
+
+<span class="cm">/* Elementi ortaya yerləşdirmək */</span>
+<span class="k">.ortala</span> {
+  <span class="p2">width</span>: <span class="v">300px</span>;
+  <span class="p2">margin</span>: <span class="v">0 auto</span>;        <span class="cm">/* auto = brauzer sağ-solu bərabər bölür */</span>
+}</pre>
+                </div>
+            </div>
+
+            <div class="sec" id="s3">
+                <span class="sec-num">BÖLMƏ 03</span>
+                <h2>Padding — Daxili Boşluq</h2>
+                <p class="p"><code>padding</code> elementin <strong>daxili</strong> tərəfindəki boşluqdur — məzmunu
+                    çərçivədən uzaqlaşdırır.</p>
+                <div class="code-box">
+                    <div class="code-h"><span class="code-t">Padding nümunələri</span><button class="cbtn"
+                            onclick="cp(this)">copy</button></div>
+                    <pre><span class="k">.kart</span> {
+  <span class="p2">padding</span>: <span class="v">20px</span>;                <span class="cm">/* Hər tərəfdən 20px daxili boşluq */</span>
+  <span class="p2">background</span>: <span class="v">lightyellow</span>;
+}
+
+<span class="k">.kart2</span> {
+  <span class="p2">padding</span>: <span class="v">10px 30px</span>;           <span class="cm">/* Yuxarı-aşağı 10px, sağ-sol 30px */</span>
+}
+
+<span class="k">.kart3</span> {
+  <span class="p2">padding-top</span>: <span class="v">40px</span>;            <span class="cm">/* Yalnız yuxarıdan */</span>
+  <span class="p2">padding-left</span>: <span class="v">20px</span>;           <span class="cm">/* Yalnız soldan */</span>
+}</pre>
+                </div>
+                <div class="preview">
+                    <div class="pv-h">👁 Padding ilə Margin arasındakı fərq</div>
+                    <div class="pv-b">
+                        <div style="background:#e2e8f0; padding: 20px; margin-bottom:10px; border:2px solid #94a3b8">
+                            <div style="background:#bfdbfe; padding:20px; font-size:13px">Bu daxildəki elementin
+                                <strong>paddingi</strong> (mavi) var, xaricdə isə <strong>margin</strong> (boz fon) var
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sec" id="s4">
+                <span class="sec-num">BÖLMƏ 04</span>
+                <h2>Border — Çərçivə</h2>
+                <p class="p"><code>border</code> elementin ətrafına çərçivə çəkir. 3 hissədən ibarətdir:
+                    <strong>qalınlıq</strong>, <strong>stil</strong> və <strong>rəng</strong>.</p>
+                <div class="code-box">
+                    <div class="code-h"><span class="code-t">Border nümunələri</span><button class="cbtn"
+                            onclick="cp(this)">copy</button></div>
+                    <pre><span class="k">.qutu1</span> {
+  <span class="p2">border</span>: <span class="v">2px solid black</span>;     <span class="cm">/* Bərk (düz) xətt */</span>
+}
+
+<span class="k">.qutu2</span> {
+  <span class="p2">border</span>: <span class="v">3px dashed red</span>;      <span class="cm">/* Kəsik-kəsik xətt */</span>
+}
+
+<span class="k">.qutu3</span> {
+  <span class="p2">border</span>: <span class="v">4px dotted blue</span>;     <span class="cm">/* Nöqtəli xətt */</span>
+}
+
+<span class="cm">/* Yalnız bir tərəfə çərçivə */</span>
+<span class="k">.qutu4</span> {
+  <span class="p2">border-bottom</span>: <span class="v">3px solid green</span>; <span class="cm">/* Yalnız altdan */</span>
+}</pre>
+                </div>
+                <div class="preview">
+                    <div class="pv-h">👁 Nəticə</div>
+                    <div class="pv-b" style="display:flex; gap:15px; flex-wrap:wrap">
+                        <div style="border:2px solid black; padding:15px; font-size:12px">solid</div>
+                        <div style="border:3px dashed red; padding:15px; font-size:12px">dashed</div>
+                        <div style="border:4px dotted blue; padding:15px; font-size:12px">dotted</div>
+                        <div style="border-bottom:3px solid green; padding:15px; font-size:12px">border-bottom</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sec" id="s5">
+                <span class="sec-num">BÖLMƏ 05</span>
+                <h2>Box Model — Hər şeyin birləşməsi</h2>
+                <p class="p">CSS-də hər bir element bir <strong>"qutu"</strong> kimidir. Bu qutu 4 qatdan ibarətdir:
+                    <strong>Content</strong> (Məzmun) → <strong>Padding</strong> (Daxili boşluq) →
+                    <strong>Border</strong> (Çərçivə) → <strong>Margin</strong> (Xarici boşluq).</p>
+
+                <div class="preview">
+                    <div class="pv-h">📦 Box Model vizuallaşdırması</div>
+                    <div class="pv-b" style="text-align:center">
+                        <div
+                            style="display:inline-block;border:3px dashed #94a3b8;padding:25px;background:#f1f5f9;position:relative">
+                            <span
+                                style="position:absolute;top:2px;left:8px;font-size:10px;color:#64748b;font-weight:700">MARGIN</span>
+                            <div style="border:3px solid #3b82f6;padding:20px;background:#dbeafe">
+                                <span
+                                    style="font-size:10px;color:#1d4ed8;font-weight:700;display:block;margin-bottom:5px">BORDER</span>
+                                <div style="background:#bfdbfe;padding:15px">
+                                    <span
+                                        style="font-size:10px;color:#1e40af;font-weight:700;display:block;margin-bottom:5px">PADDING</span>
+                                    <div
+                                        style="background:#60a5fa;color:white;padding:15px;font-size:13px;font-weight:700;border-radius:4px">
+                                        CONTENT</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="warn">
+                    <div class="warn-t">⚠️ Vacib: box-sizing</div>
+                    <p>Standart halda padding və border, elementin width-inə <strong>əlavə olunur</strong>. Məsələn
+                        <code>width: 200px + padding: 20px = 240px</code>. Bunu düzəltmək üçün hər proyektdə bu kodu
+                        yazın:</p>
+                </div>
+                <div class="code-box">
+                    <div class="code-h"><span class="code-t">Mütləq yazılmalı kod</span><button class="cbtn"
+                            onclick="cp(this)">copy</button></div>
+                    <pre><span class="k">*</span> {
+  <span class="p2">box-sizing</span>: <span class="v">border-box</span>; <span class="cm">/* Padding və border width-in daxilində qalır */</span>
+}</pre>
+                </div>
+            </div>
+
+            <div class="sec" id="s6">
+                <span class="sec-num">BÖLMƏ 06</span>
+                <h2>Rənglər — HEX, RGB, Ad ilə</h2>
+                <p class="p">CSS-də rəng vermək üçün bir neçə üsul var:</p>
+                <div class="code-box">
+                    <div class="code-h"><span class="code-t">Rəng verməyin 4 üsulu</span><button class="cbtn"
+                            onclick="cp(this)">copy</button></div>
+                    <pre><span class="cm">/* 1. Rəng adı ilə */</span>
+<span class="k">p</span> { <span class="p2">color</span>: <span class="v">red</span>; }
+
+<span class="cm">/* 2. HEX kodu ilə (#RRGGBB) */</span>
+<span class="k">p</span> { <span class="p2">color</span>: <span class="v">#ff0000</span>; }      <span class="cm">/* Qırmızı */</span>
+<span class="k">p</span> { <span class="p2">color</span>: <span class="v">#3b82f6</span>; }      <span class="cm">/* Mavi */</span>
+
+<span class="cm">/* 3. RGB formatı */</span>
+<span class="k">p</span> { <span class="p2">color</span>: <span class="v">rgb(255, 0, 0)</span>; }    <span class="cm">/* Qırmızı */</span>
+<span class="k">p</span> { <span class="p2">color</span>: <span class="v">rgb(59, 130, 246)</span>; } <span class="cm">/* Mavi */</span>
+
+<span class="cm">/* 4. RGBA (şəffaflıq əlavə olunub) */</span>
+<span class="k">p</span> { <span class="p2">color</span>: <span class="v">rgba(0, 0, 0, 0.5)</span>; } <span class="cm">/* Yarı-şəffaf qara */</span></pre>
+                </div>
+                <div class="preview">
+                    <div class="pv-h">👁 Rəng nümunələri</div>
+                    <div class="pv-b" style="display:flex; gap:12px; flex-wrap:wrap">
+                        <span style="color:red; font-weight:700">red</span>
+                        <span style="color:#3b82f6; font-weight:700">#3b82f6</span>
+                        <span style="color:rgb(16,185,129); font-weight:700">rgb(16,185,129)</span>
+                        <span style="color:rgba(0,0,0,0.3); font-weight:700">rgba(0,0,0,0.3)</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sec" id="s7">
+                <span class="sec-num">BÖLMƏ 07</span>
+                <h2>Background — Arxa Plan</h2>
+                <p class="p"><code>background</code> xüsusiyyəti elementin arxa plan rəngini, şəklini və ya qradientini
+                    təyin edir.</p>
+                <div class="code-box">
+                    <div class="code-h"><span class="code-t">Arxa plan nümunələri</span><button class="cbtn"
+                            onclick="cp(this)">copy</button></div>
+                    <pre><span class="cm">/* Sadə rəng */</span>
+<span class="k">.box1</span> { <span class="p2">background-color</span>: <span class="v">lightblue</span>; }
+
+<span class="cm">/* Şəkil ilə arxa plan */</span>
+<span class="k">.box2</span> {
+  <span class="p2">background-image</span>: <span class="v">url("foto.jpg")</span>;
+  <span class="p2">background-size</span>: <span class="v">cover</span>;      <span class="cm">/* Şəkil bütün sahəni örtür */</span>
+  <span class="p2">background-position</span>: <span class="v">center</span>; <span class="cm">/* Şəkil ortadan göstərilir */</span>
+  <span class="p2">background-repeat</span>: <span class="v">no-repeat</span>; <span class="cm">/* Təkrarlanmasın */</span>
+}</pre>
+                </div>
+            </div>
+
+            <div class="sec" id="s8">
+                <span class="sec-num">BÖLMƏ 08</span>
+                <h2>Gradient — Rəng Keçidləri</h2>
+                <p class="p">Gradient bir rəngdən digərinə rəvan keçiddir. 2 əsas növü var: <strong>linear</strong>
+                    (xətti) və <strong>radial</strong> (dairəvi).</p>
+                <div class="code-box">
+                    <div class="code-h"><span class="code-t">Gradient nümunələri</span><button class="cbtn"
+                            onclick="cp(this)">copy</button></div>
+                    <pre><span class="cm">/* Soldan sağa keçid */</span>
+<span class="k">.g1</span> { <span class="p2">background</span>: <span class="v">linear-gradient(to right, red, blue)</span>; }
+
+<span class="cm">/* Yuxarıdan aşağı */</span>
+<span class="k">.g2</span> { <span class="p2">background</span>: <span class="v">linear-gradient(to bottom, #8b5cf6, #0ea5e9)</span>; }
+
+<span class="cm">/* Bucaq ilə (45 dərəcə) */</span>
+<span class="k">.g3</span> { <span class="p2">background</span>: <span class="v">linear-gradient(45deg, #10b981, #0ea5e9)</span>; }
+
+<span class="cm">/* Dairəvi keçid */</span>
+<span class="k">.g4</span> { <span class="p2">background</span>: <span class="v">radial-gradient(circle, yellow, orange)</span>; }</pre>
+                </div>
+                <div class="preview">
+                    <div class="pv-h">👁 Gradient nəticələri</div>
+                    <div class="pv-b" style="display:flex; gap:12px; flex-wrap:wrap">
+                        <div
+                            style="width:120px;height:60px;border-radius:8px;background:linear-gradient(to right, red, blue)">
+                        </div>
+                        <div
+                            style="width:120px;height:60px;border-radius:8px;background:linear-gradient(to bottom, #8b5cf6, #0ea5e9)">
+                        </div>
+                        <div
+                            style="width:120px;height:60px;border-radius:8px;background:linear-gradient(45deg, #10b981, #0ea5e9)">
+                        </div>
+                        <div
+                            style="width:120px;height:60px;border-radius:8px;background:radial-gradient(circle, yellow, orange)">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sec" id="s9">
+                <span class="sec-num">BÖLMƏ 09</span>
+                <h2>Box-Shadow — Kölgə Effekti</h2>
+                <p class="p"><code>box-shadow</code> elementə kölgə əlavə edir. Formatı:
+                    <code>box-shadow: X Y blur spread rəng</code>.</p>
+                <div class="code-box">
+                    <div class="code-h"><span class="code-t">Kölgə nümunələri</span><button class="cbtn"
+                            onclick="cp(this)">copy</button></div>
+                    <pre><span class="cm">/* Sadə kölgə */</span>
+<span class="k">.k1</span> { <span class="p2">box-shadow</span>: <span class="v">5px 5px 10px gray</span>; }
+
+<span class="cm">/* Yumşaq (yayılmış) kölgə */</span>
+<span class="k">.k2</span> { <span class="p2">box-shadow</span>: <span class="v">0 10px 30px rgba(0,0,0,0.15)</span>; }
+
+<span class="cm">/* Daxili kölgə */</span>
+<span class="k">.k3</span> { <span class="p2">box-shadow</span>: <span class="v">inset 0 2px 5px rgba(0,0,0,0.2)</span>; }</pre>
+                </div>
+                <div class="preview">
+                    <div class="pv-h">👁 Kölgə effektləri</div>
+                    <div class="pv-b" style="display:flex; gap:20px; flex-wrap:wrap">
+                        <div
+                            style="width:100px;height:80px;background:#fff;box-shadow:5px 5px 10px gray;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:11px">
+                            Sadə</div>
+                        <div
+                            style="width:100px;height:80px;background:#fff;box-shadow:0 10px 30px rgba(0,0,0,0.15);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:11px">
+                            Yumşaq</div>
+                        <div
+                            style="width:100px;height:80px;background:#fff;box-shadow:inset 0 2px 5px rgba(0,0,0,0.2);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:11px">
+                            Daxili</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sec" id="s10">
+                <span class="sec-num">BÖLMƏ 10</span>
+                <h2>Border-Radius — Küncləri yumrulaşdır</h2>
+                <p class="p"><code>border-radius</code> elementin künclərinə yuvarlaq forma verir.</p>
+                <div class="code-box">
+                    <div class="code-h"><span class="code-t">Border-radius nümunələri</span><button class="cbtn"
+                            onclick="cp(this)">copy</button></div>
+                    <pre><span class="k">.az</span> { <span class="p2">border-radius</span>: <span class="v">5px</span>; }    <span class="cm">/* Az yuvarlaq */</span>
+<span class="k">.orta</span> { <span class="p2">border-radius</span>: <span class="v">15px</span>; }  <span class="cm">/* Orta */</span>
+<span class="k">.cox</span> { <span class="p2">border-radius</span>: <span class="v">50%</span>; }   <span class="cm">/* TAM dairə (kvadrat elementa) */</span></pre>
+                </div>
+                <div class="preview">
+                    <div class="pv-h">👁 Nəticə</div>
+                    <div class="pv-b" style="display:flex; gap:20px; align-items:center">
+                        <div style="width:80px;height:80px;background:#8b5cf6;border-radius:5px"></div>
+                        <div style="width:80px;height:80px;background:#0ea5e9;border-radius:15px"></div>
+                        <div style="width:80px;height:80px;background:#10b981;border-radius:50%"></div>
+                    </div>
+                </div>
+
+                <div class="info" style="border-left-color: var(--a3)">
+                    <div class="info-t" style="color:var(--a3)">🎉 Part 2 tamamlandı!</div>
+                    <p>Box Model, rənglər, arxa planlar, kölgələr və yuvarlaq küncləri öyrəndiniz. Növbəti hissədə
+                        (<strong>Part 3</strong>) şriftlər, ölçü vahidləri (px, rem, em) və CSS dəyişənlərini
+                        öyrənəcəksiniz!</p>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        window.addEventListener('scroll', () => { const s = document.documentElement.scrollTop, h = document.documentElement.scrollHeight - document.documentElement.clientHeight; document.getElementById('prog').style.width = (s / h * 100) + '%' });
+        const secs = document.querySelectorAll('.sec'), nls = document.querySelectorAll('#sb .nl');
+        const obs = new IntersectionObserver(entries => { entries.forEach(e => { if (e.isIntersecting) { nls.forEach(l => l.classList.remove('active')); const a = document.querySelector(`#sb .nl[href="#${e.target.id}"]`); if (a) a.classList.add('active') } }) }, { threshold: 0.15 });
+        secs.forEach(s => obs.observe(s));
+        function cp(btn) { navigator.clipboard.writeText(btn.closest('.code-box').querySelector('pre').innerText).then(() => { btn.textContent = '✓ kopyalandı'; setTimeout(() => btn.textContent = 'copy', 2000) }) }
+    </script>
+</body>
+
+</html>

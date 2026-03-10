@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="az">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Dərslik — Part 3: Şriftlər, Ölçü Vahidləri, CSS Dəyişənləri</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Sora:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg: #05070a;
+            --s1: #0b0e14;
+            --s2: #141922;
+            --s3: #1c2533;
+            --border: #1e293b;
+            --a1: #f472b6;
+            --a2: #8b5cf6;
+            --a3: #10b981;
+            --a4: #f59e0b;
+            --a5: #ef4444;
+            --text: #f8fafc;
+            --t2: #94a3b8;
+            --t3: #475569;
+            --sw: 300px
+        }
+
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            font-family: 'Sora', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            display: flex;
+            min-height: 100vh
+        }
+
+        #sb {
+            width: var(--sw);
+            min-height: 100vh;
+            background: var(--s1);
+            border-right: 1px solid var(--border);
+            position: fixed;
+            top: 0;
+            left: 0;
+            overflow-y: auto;
+            z-index: 100
+        }
+
+        .sb-top {
+            padding: 24px 20px;
+            border-bottom: 1px solid var(--border);
+            background: var(--s1);
+            position: sticky;
+            top: 0;
+            z-index: 10
+        }
+
+        .sb-logo {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 15px;
+            font-weight: 800;
+            color: var(--a1);
+            display: flex;
+            align-items: center;
+            gap: 8px
+        }
+
+        .sb-logo span {
+            color: var(--text)
+        }
+
+        .nc {
+            padding: 12px 0
+        }
+
+        .nc-t {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--t3);
+            padding: 0 20px;
+            margin-bottom: 6px;
+            font-weight: 700
+        }
+
+        .nl {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 7px 20px;
+            color: var(--t2);
+            text-decoration: none;
+            font-size: 13px;
+            border-left: 3px solid transparent;
+            transition: 0.2s
+        }
+
+        .nl:hover {
+            color: var(--text);
+            background: var(--s2);
+            border-left-color: var(--a1)
+        }
+
+        .nl.active {
+            color: var(--a1);
+            background: rgba(244, 114, 182, 0.08);
+            border-left-color: var(--a1);
+            font-weight: 600
+        }
+
+        .nn {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            color: var(--t3);
+            width: 20px
+        }
+
+        #main {
+            margin-left: var(--sw);
+            flex: 1;
+            padding-bottom: 120px
+        }
+
+        .hero {
+            padding: 70px 60px 50px;
+            border-bottom: 1px solid var(--border);
+            background: radial-gradient(circle at 80% 20%, rgba(244, 114, 182, 0.12), transparent 50%), var(--bg)
+        }
+
+        .h-tag {
+            display: inline-block;
+            padding: 4px 14px;
+            background: rgba(244, 114, 182, 0.1);
+            border: 1px solid rgba(244, 114, 182, 0.25);
+            color: var(--a1);
+            font-size: 11px;
+            font-weight: 700;
+            border-radius: 100px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 16px
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            font-weight: 900;
+            letter-spacing: -2.5px;
+            line-height: 1.05;
+            margin-bottom: 14px
+        }
+
+        .hero h1 em {
+            font-style: normal;
+            color: var(--a1)
+        }
+
+        .hero p {
+            font-size: 17px;
+            color: var(--t2);
+            max-width: 620px;
+            line-height: 1.7;
+            font-weight: 300
+        }
+
+        .content {
+            padding: 0 60px
+        }
+
+        .sec {
+            padding: 60px 0 30px;
+            border-bottom: 1px solid var(--border)
+        }
+
+        .sec-num {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            color: var(--a1);
+            margin-bottom: 10px;
+            display: block;
+            font-weight: 700
+        }
+
+        .sec h2 {
+            font-size: 30px;
+            font-weight: 900;
+            letter-spacing: -1px;
+            margin-bottom: 16px
+        }
+
+        .p {
+            font-size: 15.5px;
+            color: var(--t2);
+            line-height: 1.85;
+            margin-bottom: 18px;
+            max-width: 780px
+        }
+
+        .p strong {
+            color: var(--text)
+        }
+
+        .p code {
+            background: var(--s2);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 13px;
+            color: var(--a4)
+        }
+
+        .info {
+            background: var(--s1);
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--a1);
+            border-radius: 10px;
+            padding: 20px 24px;
+            margin: 20px 0
+        }
+
+        .info-t {
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            color: var(--a1);
+            margin-bottom: 6px;
+            letter-spacing: 1px
+        }
+
+        .info p {
+            font-size: 14.5px;
+            color: var(--t2);
+            line-height: 1.7
+        }
+
+        .code-box {
+            background: #080b11;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 20px 0
+        }
+
+        .code-h {
+            padding: 10px 18px;
+            background: var(--s2);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border)
+        }
+
+        .code-t {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            color: var(--t3);
+            text-transform: uppercase;
+            letter-spacing: 1px
+        }
+
+        .cbtn {
+            background: var(--s3);
+            border: 1px solid var(--border);
+            color: var(--t2);
+            font-size: 10px;
+            padding: 3px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: 0.2s
+        }
+
+        .cbtn:hover {
+            background: var(--a1);
+            color: #fff;
+            border-color: var(--a1)
+        }
+
+        pre {
+            padding: 20px 22px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 13.5px;
+            line-height: 1.75;
+            overflow-x: auto
+        }
+
+        .k {
+            color: #c084fc
+        }
+
+        .p2 {
+            color: #fbbf24
+        }
+
+        .v {
+            color: #38bdf8
+        }
+
+        .cm {
+            color: #475569;
+            font-style: italic
+        }
+
+        .tg {
+            color: #86efac
+        }
+
+        .str {
+            color: #fda4af
+        }
+
+        .preview {
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 20px 0
+        }
+
+        .pv-h {
+            padding: 8px 16px;
+            background: var(--s2);
+            font-size: 10px;
+            color: var(--a3);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 1px solid var(--border)
+        }
+
+        .pv-b {
+            padding: 30px;
+            background: #fff;
+            color: #333;
+            min-height: 60px
+        }
+
+        #prog {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--a1), var(--a2));
+            z-index: 1000;
+            width: 0
+        }
+    </style>
+</head>
+
+<body>
+    <div id="prog"></div>
+    <nav id="sb">
+        <div class="sb-top">
+            <div class="sb-logo"><svg width="22" height="22" viewBox="0 0 100 100" fill="none">
+                    <rect width="100" height="100" rx="22" fill="#f472b6" />
+                    <path d="M40 30H70V42H55V70H45V40H30V30H40Z" fill="white" />
+                </svg><span>CSS Dərslik</span></div>
+        </div>
+        <div class="nc">
+            <div class="nc-t">Kurs Planı</div>
+            <a class="nl" href="index1.html"><span class="nn">01</span>CSS nədir? Əsaslar</a>
+            <a class="nl" href="index2.html"><span class="nn">02</span>Box Model & Rənglər</a>
+            <a class="nl active" href="index3.html"><span class="nn">03</span>Şrift, Ölçü, Dəyişən</a>
+            <a class="nl" href="index4.html"><span class="nn">04</span>Display, Position, Flex</a>
+            <a class="nl" href="index5.html"><span class="nn">05</span>Grid & Animasiya</a>
+        </div>
+        <div class="nc">
+            <div class="nc-t">Bu Hissədə</div>
+            <a class="nl" href="#s1"><span class="nn">·</span>font-family (Şrift)</a>
+            <a class="nl" href="#s2"><span class="nn">·</span>font-size, weight, style</a>
+            <a class="nl" href="#s3"><span class="nn">·</span>text-align, transform</a>
+            <a class="nl" href="#s4"><span class="nn">·</span>Google Fonts istifadəsi</a>
+            <a class="nl" href="#s5"><span class="nn">·</span>px, %, em, rem</a>
+            <a class="nl" href="#s6"><span class="nn">·</span>vh və vw</a>
+            <a class="nl" href="#s7"><span class="nn">·</span>CSS Dəyişənləri (var)</a>
+        </div>
+    </nav>
+
+    <main id="main">
+        <div class="hero">
+            <div class="h-tag">Part 3 / 5 — Mətn və Ölçülər</div>
+            <h1>Şriftlər, Ölçülər və <em>Dəyişənlər</em></h1>
+            <p>Mətnləri yaxşı formatlaşdırmaq, düzgün ölçü vahidlərini istifadə etmək və CSS dəyişənləri ilə
+                təkrarçılıqdan qaçmaq.</p>
+        </div>
+        <div class="content">
+
+            <div class="sec" id="s1"><span class="sec-num">BÖLMƏ 01</span>
+                <h2>font-family — Şrift növü</h2>
+                <p class="p"><code>font-family</code> mətnin hansı şriftlə yazılacağını seçir. Əgər birinci şrift
+                    tapılmasa, brauzer növbəti şrifti sınayır.</p>
+                <div class="code-box">
+                    <div class="code-h"><span class="code-t">font-family nümunələri</span><button class="cbtn"
+                            onclick="cp(this)">copy</button></div>
+                    <pre><span class="k">body</span> {
+  <span class="p2">font-family</span>: <span class="v">Arial, Helvetica, sans-serif</span>;
+}
+
+<span class="k">h1</span> {
+  <span class="p2">font-family</span>: <span class="v">"Times New Roman", Georgia, serif</span>;
+}
+
+<span class="k">code</span> {
+  <span class="p2">font-family</span>: <span class="v">"Courier New", monospace</span>;
+}</pre>
+                </div>
+                <div class="preview">
+                    <div class="pv-h">👁 Nəticə</div>
+                    <div class="pv-b">
+                        <p style="font-family:Arial;margin:6px 0">Arial — Bu Arial şriftdir (sans-serif)</p>
+                        <p style="font-family:'Times New Roman';margin:6px 0">Times New Roman — Bu serif şriftdir</p>
+                        <p style="font-family:'Courier New';margin:6px 0">Courier New — Bu monospace şriftdir (kodlar
+                            üçün)</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sec" id="s2"><span class="sec-num">BÖLMƏ 02</span>
+                <h2>font-size, font-weight, font-style</h2>
+                <p class="p">Mətnin ölçüsünü, qalınlığını və kursiv olub-olmadığını idarə edən xüsusiyyətlər:</p>
+                <div class="code-box">
+                    <div class="code-h"><span class="code-t">Şrift xüsusiyyətləri</span><button class="cbtn"
+                            onclick="cp(this)">copy</button></div>
+                    <pre><span class="k">.boyuk</span> { <span class="p2">font-size</span>: <span class="v">32px</span>; }     <span class="cm">/* Böyük mətn */</span>
+<span class="k">.kicik</span> { <span class="p2">font-size</span>: <span class="v">12px</span>; }     <span class="cm">/* Kiçik mətn */</span>
+<span class="k">.qalin</span> { <span class="p2">font-weight</span>: <span class="v">bold</span>; }   <span class="cm">/* Qalın (tünd) */</span>
+<span class="k">.nazik</span> { <span class="p2">font-weight</span>: <span class="v">300</span>; }    <span class="cm">/* Nazik (zərif) */</span>
+<span class="k">.kursiv</span> { <span class="p2">font-style</span>: <span class="v">italic</span>; } <span class="cm">/* İtalik (əyri) */</span></pre>
+                </div>
+                <div class="preview">
+                    <div class="pv-h">👁 Nəticə</div>
+                    <div class="pv-b">
+                        <p style="font-size:32px;margin:4px 0">Böyük mətn (32px)</p>
+                        <p style="font-size:12px;margin:4px 0">Kiçik mətn (12px)</p>
+                        <p style="font-weight:bold;margin:4px 0">Qalın mətn (bold)</p>
+                        <p style="font-weight:300;margin:4px 0">Nazik mətn (300)</p>
+                        <p style="font-style:italic;margin:4px 0">Kursiv mətn (italic)</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sec" id="s3"><span class="sec-num">BÖLMƏ 03</span>
+                <h2>text-align, text-transform, text-decoration</h2>
+                <p class="p">Mətnin hizalanması, böyük/kiçik hərfə çevrilməsi və altından xətt çəkmə:</p>
+                <div class="code-box">
+                    <div class="code-h"><span class="code-t">Mətn xüsusiyyətləri</span><button class="cbtn"
+                            onclick="cp(this)">copy</button></div>
+                    <pre><span class="k">.sol</span>    { <span class="p2">text-align</span>: <span class="v">left</span>; }       <span class="cm">/* Sola düz (default) */</span>
+<span class="k">.orta</span>   { <span class="p2">text-align</span>: <span class="v">center</span>; }     <span class="cm">/* Ortaya */</span>
+<span class="k">.sag</span>    { <span class="p2">text-align</span>: <span class="v">right</span>; }      <span class="cm">/* Sağa */</span>
+
+<span class="k">.boyuk-herf</span> { <span class="p2">text-transform</span>: <span class="v">uppercase</span>; }  <span class="cm">/* HAMISI BÖYÜK */</span>
+<span class="k">.kicik-herf</span> { <span class="p2">text-transform</span>: <span class="v">lowercase</span>; }  <span class="cm">/* hamısı kiçik */</span>
+<span class="k">.basliq</span>     { <span class="p2">text-transform</span>: <span class="v">capitalize</span>; } <span class="cm">/* Hər Sözün Başı Böyük */</span>
+
+<span class="k">.xett</span>    { <span class="p2">text-decoration</span>: <span class="v">underline</span>; }    <span class="cm">/* Altdan xətt */</span>
+<span class="k">.xettsiz</span> { <span class="p2">text-decoration</span>: <span class="v">none</span>; }         <span class="cm">/* Xətti sil (linklər) */</span>
+<span class="k">.ustuxett</span>{ <span class="p2">text-decoration</span>: <span class="v">line-through</span>; }  <span class="cm">/* Üstündən xətt */</span></pre>
+                </div>
+                <div class="preview">
+                    <div class="pv-h">👁 Nəticə</div>
+                    <div class="pv-b">
+                        <p style="text-align:center;margin:4px 0">text-align: center</p>
+                        <p style="text-transform:uppercase;margin:4px 0">text-transform: uppercase</p>
+                        <p style="text-decoration:underline;margin:4px 0">text-decoration: underline</p>
+                        <p style="text-decoration:line-through;margin:4px 0">text-decoration: line-through</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sec" id="s4"><span class="sec-num">BÖLMƏ 04</span>
+                <h2>Google Fonts ilə xüsusi şrift yükləmək</h2>
+                <p class="p">Əgər brauzerin standart şriftləri sizə kifayət etmirsə, <strong>Google Fonts</strong>
+                    saytından pulsuz şrift yükləyə bilərsiniz:</p>
+                <div class="code-box">
+                    <div class="code-h"><span class="code-t">Google Fonts istifadəsi</span><button class="cbtn"
+                            onclick="cp(this)">copy</button></div>
+                    <pre><span class="cm">&lt;!-- HTML &lt;head&gt; hissəsinə əlavə edin --&gt;</span>
+<span class="tg">&lt;link</span> <span class="p2">href</span>=<span class="str">"https://fonts.googleapis.com/css2?family=Roboto&display=swap"</span> <span class="p2">rel</span>=<span class="str">"stylesheet"</span><span class="tg">&gt;</span>
+
+<span class="cm">/* Sonra CSS-də istifadə edin */</span>
+<span class="k">body</span> {
+  <span class="p2">font-family</span>: <span class="v">'Roboto', sans-serif</span>;
+}</pre>
+                </div>
+            </div>
+
+            <div class="sec" id="s5"><span class="sec-num">BÖLMƏ 05</span>
+                <h2>Ölçü vahidləri: px, %, em, rem</h2>
+                <p class="p">CSS-də ölçüləri verməyin bir neçə yolu var. Hər birinin öz mənası var:</p>
+                <div class="code-box">
+                    <div class="code-h"><span class="code-t">Ölçü vahidləri</span><button class="cbtn"
+                            onclick="cp(this)">copy</button></div>
+                    <pre><span class="cm">/* px — Piksel (sabit ölçü, dəyişmir) */</span>
+<span class="k">h1</span> { <span class="p2">font-size</span>: <span class="v">32px</span>; }
+
+<span class="cm">/* % — Ata elementin ölçüsünə görə faiz */</span>
+<span class="k">.qutu</span> { <span class="p2">width</span>: <span class="v">50%</span>; }  <span class="cm">/* Atanın yarısı qədər */</span>
+
+<span class="cm">/* em — Ata elementin şrift ölçüsünə görə */</span>
+<span class="k">.metn</span> { <span class="p2">font-size</span>: <span class="v">1.5em</span>; } <span class="cm">/* Atanın şriftinin 1.5 qatı */</span>
+
+<span class="cm">/* rem — HTML teqinin şrift ölçüsünə görə (ən etibarlı) */</span>
+<span class="k">.metn2</span> { <span class="p2">font-size</span>: <span class="v">2rem</span>; }  <span class="cm">/* HTML default-un 2 qatı */</span></pre>
+                </div>
+                <div class="info">
+                    <div class="info-t">💡 Hansını seçim?</div>
+                    <p><strong>px</strong> — Sabit olmasını istəyəndə (məs: border, icon ölçüsü).<br>
+                        <strong>rem</strong> — Şrift ölçüləri üçün ən yaxşı seçimdir (responsive).<br>
+                        <strong>%</strong> — Elementin genişliyi üçün (məs: width: 80%).
+                    </p>
+                </div>
+            </div>
+
+            <div class="sec" id="s6"><span class="sec-num">BÖLMƏ 06</span>
+                <h2>vh və vw — Ekran ölçüsünə görə</h2>
+                <p class="p"><code>vh</code> (viewport height) ekran hündürlüyünün faizi, <code>vw</code> (viewport
+                    width) isə ekran genişliyinin faizidir.</p>
+                <div class="code-box">
+                    <div class="code-h"><span class="code-t">Viewport vahidləri</span><button class="cbtn"
+                            onclick="cp(this)">copy</button></div>
+                    <pre><span class="cm">/* Tam ekranı tutan bölmə */</span>
+<span class="k">.hero</span> {
+  <span class="p2">height</span>: <span class="v">100vh</span>;  <span class="cm">/* Ekranın TAM hündürlüyü */</span>
+  <span class="p2">width</span>: <span class="v">100vw</span>;   <span class="cm">/* Ekranın TAM eni */</span>
+}
+
+<span class="cm">/* Tam ekranın yarısı */</span>
+<span class="k">.yarim</span> {
+  <span class="p2">height</span>: <span class="v">50vh</span>;   <span class="cm">/* Ekranın yarı hündürlüyü */</span>
+}</pre>
+                </div>
+            </div>
+
+            <div class="sec" id="s7"><span class="sec-num">BÖLMƏ 07</span>
+                <h2>CSS Dəyişənləri (Custom Properties)</h2>
+                <p class="p">Eyni rəngi və ya ölçünü hər yerdə təkrar-təkrar yazmaq əvəzinə, onu bir
+                    <strong>dəyişəndə</strong> saxlaya bilərsiniz.</p>
+                <p class="p">Dəyişənlər <code>--ad</code> ilə yaradılır, <code>var(--ad)</code> ilə istifadə olunur:</p>
+                <div class="code-box">
+                    <div class="code-h"><span class="code-t">CSS dəyişənləri</span><button class="cbtn"
+                            onclick="cp(this)">copy</button></div>
+                    <pre><span class="cm">/* Dəyişənləri :root-da yaradırıq (bütün səhifə üçün) */</span>
+<span class="k">:root</span> {
+  <span class="p2">--esas-reng</span>: <span class="v">#8b5cf6</span>;
+  <span class="p2">--metn-rengi</span>: <span class="v">#333</span>;
+  <span class="p2">--boslug</span>: <span class="v">20px</span>;
+}
+
+<span class="cm">/* İstifadə */</span>
+<span class="k">.btn</span> {
+  <span class="p2">background</span>: <span class="v">var(--esas-reng)</span>;
+  <span class="p2">color</span>: <span class="v">white</span>;
+  <span class="p2">padding</span>: <span class="v">var(--boslug)</span>;
+}
+
+<span class="k">p</span> {
+  <span class="p2">color</span>: <span class="v">var(--metn-rengi)</span>;
+}</pre>
+                </div>
+                <div class="info">
+                    <div class="info-t">💡 Niyə dəyişən istifadə edək?</div>
+                    <p>Əgər saytın əsas rəngini dəyişmək istəsəniz, <strong>yalnız 1 yerdə</strong> (dəyişəndə) dəyişmək
+                        kifayətdir. Dəyişən istifadə etməsəniz, həmin rəngi 100+ yerdə axtarıb dəyişməli olacaqsınız.
+                    </p>
+                </div>
+
+                <div class="info" style="border-left-color: var(--a3)">
+                    <div class="info-t" style="color:var(--a3)">🎉 Part 3 tamamlandı!</div>
+                    <p>Şriftləri, ölçü vahidlərini və CSS dəyişənlərini öyrəndiniz. Növbəti hissədə (<strong>Part
+                            4</strong>) elementlərin yerləşdirilməsini (Display, Position) və Flexbox-u öyrənəcəksiniz!
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </main>
+    <script>
+        window.addEventListener('scroll', () => { const s = document.documentElement.scrollTop, h = document.documentElement.scrollHeight - document.documentElement.clientHeight; document.getElementById('prog').style.width = (s / h * 100) + '%' });
+        const secs = document.querySelectorAll('.sec'), nls = document.querySelectorAll('#sb .nl');
+        const obs = new IntersectionObserver(entries => { entries.forEach(e => { if (e.isIntersecting) { nls.forEach(l => l.classList.remove('active')); const a = document.querySelector(`#sb .nl[href="#${e.target.id}"]`); if (a) a.classList.add('active') } }) }, { threshold: 0.15 });
+        secs.forEach(s => obs.observe(s));
+        function cp(btn) { navigator.clipboard.writeText(btn.closest('.code-box').querySelector('pre').innerText).then(() => { btn.textContent = '✓ kopyalandı'; setTimeout(() => btn.textContent = 'copy', 2000) }) }
+    </script>
+</body>
+
+</html>

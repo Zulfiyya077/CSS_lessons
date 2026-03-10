@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="az">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Dərslik — Part 4: Display, Position, Flexbox (Ətraflı)</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Sora:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg: #05070a;
+            --s1: #0b0e14;
+            --s2: #141922;
+            --s3: #1c2533;
+            --border: #1e293b;
+            --a1: #8b5cf6;
+            --a2: #0ea5e9;
+            --a3: #10b981;
+            --a4: #f59e0b;
+            --a5: #ef4444;
+            --text: #f8fafc;
+            --t2: #94a3b8;
+            --t3: #475569;
+            --sw: 300px
+        }
+
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            font-family: 'Sora', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            display: flex;
+            min-height: 100vh
+        }
+
+        #sb {
+            width: var(--sw);
+            min-height: 100vh;
+            background: var(--s1);
+            border-right: 1px solid var(--border);
+            position: fixed;
+            top: 0;
+            left: 0;
+            overflow-y: auto;
+            z-index: 100
+        }
+
+        .sb-top {
+            padding: 24px 20px;
+            border-bottom: 1px solid var(--border);
+            background: var(--s1);
+            position: sticky;
+            top: 0;
+            z-index: 10
+        }
+
+        .sb-logo {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 15px;
+            font-weight: 800;
+            color: var(--a1);
+            display: flex;
+            align-items: center;
+            gap: 8px
+        }
+
+        .sb-logo span {
+            color: var(--text)
+        }
+
+        .nc {
+            padding: 12px 0
+        }
+
+        .nc-t {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--t3);
+            padding: 0 20px;
+            margin-bottom: 6px;
+            font-weight: 700
+        }
+
+        .nl {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 7px 20px;
+            color: var(--t2);
+            text-decoration: none;
+            font-size: 13px;
+            border-left: 3px solid transparent;
+            transition: 0.2s
+        }
+
+        .nl:hover {
+            color: var(--text);
+            background: var(--s2);
+            border-left-color: var(--a1)
+        }
+
+        .nl.active {
+            color: var(--a1);
+            background: rgba(139, 92, 246, 0.08);
+            border-left-color: var(--a1);
+            font-weight: 600
+        }
+
+        .nn {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            color: var(--t3);
+            width: 20px
+        }
+
+        #main {
+            margin-left: var(--sw);
+            flex: 1;
+            padding-bottom: 120px
+        }
+
+        .hero {
+            padding: 70px 60px 50px;
+            border-bottom: 1px solid var(--border);
+            background: radial-gradient(circle at 80% 20%, rgba(139, 92, 246, 0.12), transparent 50%), var(--bg)
+        }
+
+        .h-tag {
+            display: inline-block;
+            padding: 4px 14px;
+            background: rgba(139, 92, 246, 0.1);
+            border: 1px solid rgba(139, 92, 246, 0.25);
+            color: var(--a1);
+            font-size: 11px;
+            font-weight: 700;
+            border-radius: 100px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 16px
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            font-weight: 900;
+            letter-spacing: -2.5px;
+            line-height: 1.05;
+            margin-bottom: 14px
+        }
+
+        .hero h1 em {
+            font-style: normal;
+            color: var(--a1)
+        }
+
+        .hero p {
+            font-size: 17px;
+            color: var(--t2);
+            max-width: 620px;
+            line-height: 1.7;
+            font-weight: 300
+        }
+
+        .content {
+            padding: 0 60px
+        }
+
+        .sec {
+            padding: 60px 0 30px;
+            border-bottom: 1px solid var(--border)
+        }
+
+        .sec-num {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            color: var(--a1);
+            margin-bottom: 10px;
+            display: block;
+            font-weight: 700
+        }
+
+        .sec h2 {
+            font-size: 30px;
+            font-weight: 900;
+            letter-spacing: -1px;
+            margin-bottom: 16px
+        }
+
+        .p {
+            font-size: 15.5px;
+            color: var(--t2);
+            line-height: 1.85;
+            margin-bottom: 18px;
+            max-width: 780px
+        }
+
+        .p strong {
+            color: var(--text)
+        }
+
+        .p code {
+            background: var(--s2);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 13px;
+            color: var(--a4)
+        }
+
+        .info {
+            background: var(--s1);
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--a2);
+            border-radius: 10px;
+            padding: 20px 24px;
+            margin: 20px 0
+        }
+
+        .info-t {
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            color: var(--a2);
+            margin-bottom: 6px;
+            letter-spacing: 1px
+        }
+
+        .info p {
+            font-size: 14.5px;
+            color: var(--t2);
+            line-height: 1.7
+        }
+
+        .warn {
+            background: rgba(245, 158, 11, 0.04);
+            border: 1px solid rgba(245, 158, 11, 0.15);
+            border-left: 4px solid var(--a4);
+            border-radius: 10px;
+            padding: 20px 24px;
+            margin: 20px 0
+        }
+
+        .warn-t {
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            color: var(--a4);
+            margin-bottom: 6px;
+            letter-spacing: 1px
+        }
+
+        .warn p {
+            font-size: 14.5px;
+            color: var(--t2);
+            line-height: 1.7
+        }
+
+        .code-box {
+            background: #080b11;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 20px 0
+        }
+
+        .code-h {
+            padding: 10px 18px;
+            background: var(--s2);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border)
+        }
+
+        .code-t {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            color: var(--t3);
+            text-transform: uppercase;
+            letter-spacing: 1px
+        }
+
+        .cbtn {
+            background: var(--s3);
+            border: 1px solid var(--border);
+            color: var(--t2);
+            font-size: 10px;
+            padding: 3px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: 0.2s
+        }
+
+        .cbtn:hover {
+            background: var(--a1);
+            color: #fff
+        }
+
+        pre {
+            padding: 20px 22px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 13.5px;
+            line-height: 1.75;
+            overflow-x: auto
+        }
+
+        .k {
+            color: #c084fc
+        }
+
+        .p2 {
+            color: #fbbf24
+        }
+
+        .v {
+            color: #38bdf8
+        }
+
+        .cm {
+            color: #475569;
+            font-style: italic
+        }
+
+        .tg {
+            color: #86efac
+        }
+
+        .preview {
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 20px 0
+        }
+
+        .pv-h {
+            padding: 8px 16px;
+            background: var(--s2);
+            font-size: 10px;
+            color: var(--a3);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 1px solid var(--border)
+        }
+
+        .pv-b {
+            padding: 30px;
+            background: #fff;
+            color: #333
+        }
+
+        .fb {
+            border-radius: 6px;
+            color: white;
+            padding: 12px 18px;
+            font-size: 12px;
+            font-weight: 700;
+            text-align: center
+        }
+
+        #prog {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--a1), var(--a2));
+            z-index: 1000;
+            width: 0
+        }
+    </style>
+</head>
+
+<body>
+    <div id="prog"></div>
+    <nav id="sb">
+        <div class="sb-top">
+            <div class="sb-logo"><svg width="22" height="22" viewBox="0 0 100 100" fill="none">
+                    <rect width="100" height="100" rx="22" fill="#8b5cf6" />
+                    <path d="M30 30H70V42H42V58H70V70H30V30Z" fill="white" />
+                </svg><span>CSS Dərslik</span></div>
+        </div>
+        <div class="nc">
+            <div class="nc-t">Kurs Planı</div>
+            <a class="nl" href="index1.html"><span class="nn">01</span>CSS nədir? Əsaslar</a>
+            <a class="nl" href="index2.html"><span class="nn">02</span>Box Model & Rənglər</a>
+            <a class="nl" href="index3.html"><span class="nn">03</span>Şrift, Ölçü, Dəyişən</a>
+            <a class="nl active" href="index4.html"><span class="nn">04</span>Display, Position, Flex</a>
+            <a class="nl" href="index5.html"><span class="nn">05</span>Grid & Animasiya</a>
+        </div>
+        <div class="nc">
+            <div class="nc-t">Bu Hissədə</div>
+            <a class="nl" href="#s1"><span class="nn">·</span>block, inline, inline-block</a>
+            <a class="nl" href="#s2"><span class="nn">·</span>Gizlətmə üsulları</a>
+            <a class="nl" href="#s3"><span class="nn">·</span>Position dəyərləri</a>
+            <a class="nl" href="#s4"><span class="nn">·</span>Flexbox nədir?</a>
+            <a class="nl" href="#s5"><span class="nn">·</span>justify-content (hər dəyər)</a>
+            <a class="nl" href="#s6"><span class="nn">·</span>align-items (hər dəyər)</a>
+            <a class="nl" href="#s7"><span class="nn">·</span>flex-direction & wrap</a>
+            <a class="nl" href="#s8"><span class="nn">·</span>flex-grow / shrink / basis</a>
+            <a class="nl" href="#s9"><span class="nn">·</span>align-self & order</a>
+            <a class="nl" href="#s10"><span class="nn">·</span>Real nümunə: Navbar</a>
+        </div>
+    </nav>
+
+    <main id="main">
+        <div class="hero">
+            <div class="h-tag">Part 4 / 5 — Yerləşdirmə</div>
+            <h1>Display, Position və <em>Flexbox</em></h1>
+            <p>Bu hissədə elementlərin davranışını, yerləşdirilməsini və Flexbox sisteminin bütün xüsusiyyətlərini
+                ətraflı öyrənəcəksiniz.</p>
+        </div>
+        <div class="content">
+
+            <!-- DISPLAY -->
+            <div class="sec" id="s1"><span class="sec-num">BÖLMƏ 01</span>
+                <h2>display: block, inline, inline-block</h2>
+                <p class="p"><code>display</code> elementin səhifədə necə davranacağını təyin edir. 3 əsas növü var:</p>
+                <p class="p"><strong>block</strong> — Element bütün sətiri tutur və yeni sətirdən başlayır. Məsələn:
+                    <code>div</code>, <code>p</code>, <code>h1</code>.</p>
+                <p class="p"><strong>inline</strong> — Element yalnız öz məzmunu qədər yer tutur, yan-yana düzülür.
+                    Width/height qəbul etmir! Məsələn: <code>span</code>, <code>a</code>, <code>strong</code>.</p>
+                <p class="p"><strong>inline-block</strong> — Yan-yana düzülür, <strong>AMMA</strong> width/height verilə
+                    bilər. Düymələr üçün idealdır.</p>
+                <div class="code-box">
+                    <div class="code-h"><span class="code-t">Display növləri</span><button class="cbtn"
+                            onclick="cp(this)">copy</button></div>
+                    <pre><span class="k">.block-el</span>  { <span class="p2">display</span>: <span class="v">block</span>; }
+<span class="k">.inline-el</span> { <span class="p2">display</span>: <span class="v">inline</span>; }
+<span class="k">.btn</span>       { <span class="p2">display</span>: <span class="v">inline-block</span>; <span class="p2">width</span>: <span class="v">120px</span>; <span class="p2">height</span>: <span class="v">40px</span>; }</pre>
+                </div>
+                <div class="preview">
+                    <div class="pv-h">👁 Block vs Inline</div>
+                    <div class="pv-b">
+                        <div style="background:#dbeafe;padding:10px;margin:4px 0;font-size:13px">BLOCK — tam sətir tutur
+                        </div>
+                        <div style="background:#dcfce7;padding:10px;margin:4px 0;font-size:13px">BLOCK — növbəti
+                            sətirdən başladı</div>
+                        <span style="background:#fef9c3;padding:5px;font-size:13px">INLINE-1</span>
+                        <span style="background:#fce7f3;padding:5px;font-size:13px">INLINE-2 (yan-yana)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- GİZLƏTMƏ -->
+            <div class="sec" id="s2"><span class="sec-num">BÖLMƏ 02</span>
+                <h2>Elementi gizlətmək</h2>
+                <p class="p">3 fərqli üsul var, hər birinin davranışı fərqlidir:</p>
+                <div class="code-box">
+                    <div class="code-h"><span class="code-t">Gizlətmə üsulları</span><button class="cbtn"
+                            onclick="cp(this)">copy</button></div>
+                    <pre><span class="k">.gizle</span>    { <span class="p2">display</span>: <span class="v">none</span>; }       <span class="cm">/* Tamamilə yoxa çıxır, yer tutmur */</span>
+<span class="k">.gorunmez</span> { <span class="p2">visibility</span>: <span class="v">hidden</span>; }  <span class="cm">/* Görünmür, AMMA yerini tutur */</span>
+<span class="k">.seffaf</span>   { <span class="p2">opacity</span>: <span class="v">0</span>; }          <span class="cm">/* Şəffaf olur, tıklana bilər */</span></pre>
+                </div>
+            </div>
+
+            <!-- POSİTİON -->
+            <div class="sec" id="s3"><span class="sec-num">BÖLMƏ 03</span>
+                <h2>Position — Yerləşdirmə</h2>
+                <p class="p"><code>position</code> elementi normal axından çıxarıb istədiyiniz yerə qoymağa imkan verir.
+                    <code>top</code>, <code>right</code>, <code>bottom</code>, <code>left</code> ilə koordinat verilir.
+                </p>
+                <div class="code-box">
+                    <div class="code-h"><span class="code-t">Position dəyərləri</span><button class="cbtn"
+                            onclick="cp(this)">copy</button></div>
+                    <pre><span class="cm">/* static (default) — Normal axında qalır, top/left işləmir */</span>
+<span class="k">.normal</span> { <span class="p2">position</span>: <span class="v">static</span>; }
+
+<span class="cm">/* relative — Öz normal yerindən sürüşür */</span>
+<span class="k">.qutu</span> { <span class="p2">position</span>: <span class="v">relative</span>; <span class="p2">top</span>: <span class="v">10px</span>; <span class="p2">left</span>: <span class="v">20px</span>; }
+
+<span class="cm">/* absolute — Ata elementə (position:relative olana) görə yerləşir */</span>
+<span class="k">.ata</span>   { <span class="p2">position</span>: <span class="v">relative</span>; }
+<span class="k">.cocuq</span> { <span class="p2">position</span>: <span class="v">absolute</span>; <span class="p2">top</span>: <span class="v">0</span>; <span class="p2">right</span>: <span class="v">0</span>; }
+
+<span class="cm">/* fixed — Ekrana yapışır, skroll etsəniz belə qalır */</span>
+<span class="k">.navbar</span> { <span class="p2">position</span>: <span class="v">fixed</span>; <span class="p2">top</span>: <span class="v">0</span>; <span class="p2">width</span>: <span class="v">100%</span>; }
+
+<span class="cm">/* sticky — Müəyyən nöqtəyə çatanda yapışıb qalır */</span>
+<span class="k">.basliq</span> { <span class="p2">position</span>: <span class="v">sticky</span>; <span class="p2">top</span>: <span class="v">0</span>; }</pre>
+                </div>
+                <div class="preview">
+                    <div class="pv-h">👁 Absolute nümunə</div>
+                    <div class="pv-b">
+                        <div
+                            style="position:relative;background:#f1f5f9;padding:30px;height:80px;border:2px solid #94a3b8;font-size:13px">
+                            Ata (relative)
+                            <div
+                                style="position:absolute;top:0;right:0;background:#8b5cf6;color:white;padding:8px 12px;font-size:11px;border-radius:0 0 0 8px">
+                                Absolute → sağ yuxarı</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FLEXBOX NƏDİR -->
+            <div class="sec" id="s4"><span class="sec-num">BÖLMƏ 04</span>
+                <h2>Flexbox nədir?</h2>
+                <p class="p">Flexbox elementləri <strong>bir sətir (və ya sütun) boyunca</strong> avtomatik yan-yana
+                    düzmək və hizalamaq üçün yaradılmış güclü bir sistemdir.</p>
+                <p class="p">İstifadə etmək çox sadədir: ata elementə <code>display: flex</code> yazırsınız, daxildəki
+                    bütün elementlər avtomatik yan-yana düzülür.</p>
+                <div class="code-box">
+                    <div class="code-h"><span class="code-t">Flexbox əsası</span><button class="cbtn"
+                            onclick="cp(this)">copy</button></div>
+                    <pre><span class="k">.container</span> {
+  <span class="p2">display</span>: <span class="v">flex</span>;  <span class="cm">/* Bu yazılan hər şeyi dəyişir! */</span>
+}</pre>
+                </div>
+                <div class="preview">
+                    <div class="pv-h">👁 display: flex — elementlər yan-yana düzüldü</div>
+                    <div class="pv-b">
+                        <div style="display:flex; gap:10px">
+                            <div class="fb" style="background:#8b5cf6">Element 1</div>
+                            <div class="fb" style="background:#0ea5e9">Element 2</div>
+                            <div class="fb" style="background:#10b981">Element 3</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="info">
+                    <div class="info-t">📌 Yadda saxla</div>
+                    <p>Flexbox-da 2 tərəf var:<br>
+                        <strong>Container (Ata)</strong> — <code>display: flex</code> verilən element. justify-content,
+                        align-items burada yazılır.<br>
+                        <strong>Items (Uşaqlar)</strong> — Daxildəki elementlər. flex-grow, flex-shrink, align-self
+                        bunlara yazılır.
+                    </p>
+                </div>
+            </div>
+
+            <!-- JUSTIFY-CONTENT -->
+            <div class="sec" id="s5"><span class="sec-num">BÖLMƏ 05</span>
+                <h2>justify-content — Üfüqi paylanma (hər dəyər)</h2>
+                <p class="p"><code>justify-content</code> elementləri <strong>əsas ox boyunca</strong> (default: üfüqi)
+                    necə paylayacağını təyin edir. Gəlin hər dəyəri ayrıca göstərək:</p>
+
+                <div class="code-box">
+                    <div class="code-h"><span class="code-t">justify-content dəyərləri</span><button class="cbtn"
+                            onclick="cp(this)">copy</button></div>
+                    <pre><span class="k">.c</span> { <span class="p2">justify-content</span>: <span class="v">flex-start</span>; }     <span class="cm">/* Sola yapış (default) */</span>
+<span class="k">.c</span> { <span class="p2">justify-content</span>: <span class="v">center</span>; }         <span class="cm">/* Ortaya */</span>
+<span class="k">.c</span> { <span class="p2">justify-content</span>: <span class="v">flex-end</span>; }       <span class="cm">/* Sağa yapış */</span>
+<span class="k">.c</span> { <span class="p2">justify-content</span>: <span class="v">space-between</span>; }  <span class="cm">/* Kənarlara yapış, aradan böl */</span>
+<span class="k">.c</span> { <span class="p2">justify-content</span>: <span class="v">space-around</span>; }   <span class="cm">/* Hər elementin ətrafında bərabər boşluq */</span>
+<span class="k">.c</span> { <span class="p2">justify-content</span>: <span class="v">space-evenly</span>; }  <span class="cm">/* Tamamilə bərabər boşluq */</span></pre>
+                </div>
+
+                <div class="preview">
+                    <div class="pv-h">👁 flex-start (default)</div>
+                    <div class="pv-b" style="padding:15px">
+                        <div
+                            style="display:flex;justify-content:flex-start;gap:8px;background:#f1f5f9;padding:10px;border-radius:8px">
+                            <div class="fb" style="background:#8b5cf6">1</div>
+                            <div class="fb" style="background:#8b5cf6">2</div>
+                            <div class="fb" style="background:#8b5cf6">3</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="preview">
+                    <div class="pv-h">👁 center</div>
+                    <div class="pv-b" style="padding:15px">
+                        <div
+                            style="display:flex;justify-content:center;gap:8px;background:#f1f5f9;padding:10px;border-radius:8px">
+                            <div class="fb" style="background:#0ea5e9">1</div>
+                            <div class="fb" style="background:#0ea5e9">2</div>
+                            <div class="fb" style="background:#0ea5e9">3</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="preview">
+                    <div class="pv-h">👁 flex-end</div>
+                    <div class="pv-b" style="padding:15px">
+                        <div
+                            style="display:flex;justify-content:flex-end;gap:8px;background:#f1f5f9;padding:10px;border-radius:8px">
+                            <div class="fb" style="background:#10b981">1</div>
+                            <div class="fb" style="background:#10b981">2</div>
+                            <div class="fb" style="background:#10b981">3</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="preview">
+                    <div class="pv-h">👁 space-between</div>
+                    <div class="pv-b" style="padding:15px">
+                        <div
+                            style="display:flex;justify-content:space-between;background:#f1f5f9;padding:10px;border-radius:8px">
+                            <div class="fb" style="background:#f59e0b">1</div>
+                            <div class="fb" style="background:#f59e0b">2</div>
+                            <div class="fb" style="background:#f59e0b">3</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="preview">
+                    <div class="pv-h">👁 space-around</div>
+                    <div class="pv-b" style="padding:15px">
+                        <div
+                            style="display:flex;justify-content:space-around;background:#f1f5f9;padding:10px;border-radius:8px">
+                            <div class="fb" style="background:#ef4444">1</div>
+                            <div class="fb" style="background:#ef4444">2</div>
+                            <div class="fb" style="background:#ef4444">3</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="preview">
+                    <div class="pv-h">👁 space-evenly</div>
+                    <div class="pv-b" style="padding:15px">
+                        <div
+                            style="display:flex;justify-content:space-evenly;background:#f1f5f9;padding:10px;border-radius:8px">
+                            <div class="fb" style="background:#f472b6">1</div>
+                            <div class="fb" style="background:#f472b6">2</div>
+                            <div class="fb" style="background:#f472b6">3</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ALIGN-ITEMS -->
+            <div class="sec" id="s6"><span class="sec-num">BÖLMƏ 06</span>
+                <h2>align-items — Şaquli hizalanma (hər dəyər)</h2>
+                <p class="p"><code>align-items</code> elementləri <strong>çarpaz ox boyunca</strong> (default: şaquli)
+                    necə hizalayacağını təyin edir.</p>
+                <div class="code-box">
+                    <div class="code-h"><span class="code-t">align-items dəyərləri</span><button class="cbtn"
+                            onclick="cp(this)">copy</button></div>
+                    <pre><span class="k">.c</span> { <span class="p2">align-items</span>: <span class="v">stretch</span>; }     <span class="cm">/* Çəkib uzat — HƏR BİRİ eyni hündürlük (default) */</span>
+<span class="k">.c</span> { <span class="p2">align-items</span>: <span class="v">flex-start</span>; }  <span class="cm">/* Yuxarıya yapış */</span>
+<span class="k">.c</span> { <span class="p2">align-items</span>: <span class="v">center</span>; }      <span class="cm">/* Ortaya (ən çox istifadə olunan!) */</span>
+<span class="k">.c</span> { <span class="p2">align-items</span>: <span class="v">flex-end</span>; }    <span class="cm">/* Aşağıya yapış */</span>
+<span class="k">.c</span> { <span class="p2">align-items</span>: <span class="v">baseline</span>; }    <span class="cm">/* Mətnin alt xəttinə görə hizala */</span></pre>
+                </div>
+                <div class="preview">
+                    <div class="pv-h">👁 align-items: center (konteyner hündürlüyü 120px)</div>
+                    <div class="pv-b" style="padding:15px">
+                        <div
+                            style="display:flex;align-items:center;height:120px;gap:10px;background:#f1f5f9;padding:10px;border-radius:8px">
+                            <div class="fb" style="background:#8b5cf6;padding:8px 18px">Kiçik</div>
+                            <div class="fb" style="background:#0ea5e9;padding:25px 18px">Böyük</div>
+                            <div class="fb" style="background:#10b981;padding:12px 18px">Normal</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="info">
+                    <div class="info-t">💡 Elementi tam ortaya yerləşdirmək</div>
+                    <p>CSS-in ən məşhur formulu:
+                        <code>display: flex; justify-content: center; align-items: center;</code></p>
+                </div>
+                <div class="preview">
+                    <div class="pv-h">👁 Tam ortaya yerləşdirmə</div>
+                    <div class="pv-b" style="padding:15px">
+                        <div
+                            style="display:flex;justify-content:center;align-items:center;height:120px;background:#f1f5f9;border-radius:8px">
+                            <div class="fb" style="background:#8b5cf6;padding:15px 30px">Mən ortadayam!</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DIRECTION & WRAP -->
+            <div class="sec" id="s7"><span class="sec-num">BÖLMƏ 07</span>
+                <h2>flex-direction, flex-wrap, gap</h2>
+                <p class="p"><code>flex-direction</code> elementlərin hansı istiqamətdə düzülməsini dəyişir:</p>
+                <div class="code-box">
+                    <div class="code-h"><span class="code-t">İstiqamət və sarma</span><button class="cbtn"
+                            onclick="cp(this)">copy</button></div>
+                    <pre><span class="cm">/* row (default) — Sola-sağa */</span>
+<span class="k">.c1</span> { <span class="p2">flex-direction</span>: <span class="v">row</span>; }
+
+<span class="cm">/* column — Yuxarıdan aşağı (sütun şəklində) */</span>
+<span class="k">.c2</span> { <span class="p2">flex-direction</span>: <span class="v">column</span>; }
+
+<span class="cm">/* row-reverse — Sağdan sola (tərsinə) */</span>
+<span class="k">.c3</span> { <span class="p2">flex-direction</span>: <span class="v">row-reverse</span>; }
+
+<span class="cm">/* Sığmayanda növbəti sətrə keç */</span>
+<span class="k">.c4</span> { <span class="p2">flex-wrap</span>: <span class="v">wrap</span>; }
+
+<span class="cm">/* Elementlər arası boşluq */</span>
+<span class="k">.c5</span> { <span class="p2">gap</span>: <span class="v">20px</span>; }               <span class="cm">/* Hər tərəfdən 20px */</span>
+<span class="k">.c6</span> { <span class="p2">row-gap</span>: <span class="v">10px</span>; <span class="p2">column-gap</span>: <span class="v">20px</span>; } <span class="cm">/* Ayrı-ayrı */</span></pre>
+                </div>
+                <div class="preview">
+                    <div class="pv-h">👁 flex-direction: column (sütun)</div>
+                    <div class="pv-b" style="padding:15px">
+                        <div
+                            style="display:flex;flex-direction:column;gap:8px;background:#f1f5f9;padding:10px;border-radius:8px;max-width:200px">
+                            <div class="fb" style="background:#8b5cf6">1 (yuxarı)</div>
+                            <div class="fb" style="background:#0ea5e9">2 (orta)</div>
+                            <div class="fb" style="background:#10b981">3 (aşağı)</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FLEX-GROW / SHRINK / BASIS -->
+            <div class="sec" id="s8"><span class="sec-num">BÖLMƏ 08</span>
+                <h2>flex-grow, flex-shrink, flex-basis</h2>
+                <p class="p">Bu xüsusiyyətlər <strong>uşaq elementlərə</strong> (items) yazılır və onların boş yeri necə
+                    paylaşacağını idarə edir.</p>
+
+                <p class="p"><strong>flex-grow</strong> — Element boş yeri nə qədər <strong>tutsun</strong>? Default: 0
+                    (tutmur). Əgər bir elementə <code>flex-grow: 1</code> versəniz, bütün boş yeri o tutur.</p>
+                <div class="code-box">
+                    <div class="code-h"><span class="code-t">flex-grow</span><button class="cbtn"
+                            onclick="cp(this)">copy</button></div>
+                    <pre><span class="k">.item1</span> { <span class="p2">flex-grow</span>: <span class="v">1</span>; }  <span class="cm">/* Boş yerin 1 payını al */</span>
+<span class="k">.item2</span> { <span class="p2">flex-grow</span>: <span class="v">2</span>; }  <span class="cm">/* Boş yerin 2 payını al (2 qat çox) */</span>
+<span class="k">.item3</span> { <span class="p2">flex-grow</span>: <span class="v">1</span>; }  <span class="cm">/* Boş yerin 1 payını al */</span></pre>
+                </div>
+                <div class="preview">
+                    <div class="pv-h">👁 flex-grow: 1 / 2 / 1 (ortadakı 2 qat böyükdür)</div>
+                    <div class="pv-b" style="padding:15px">
+                        <div style="display:flex;gap:8px;background:#f1f5f9;padding:10px;border-radius:8px">
+                            <div class="fb" style="background:#8b5cf6;flex-grow:1">grow: 1</div>
+                            <div class="fb" style="background:#ef4444;flex-grow:2">grow: 2</div>
+                            <div class="fb" style="background:#10b981;flex-grow:1">grow: 1</div>
+                        </div>
+                    </div>
+                </div>
+
+                <p class="p"><strong>flex-shrink</strong> — Yer çatmayanda element nə qədər <strong>kiçilsin</strong>?
+                    Default: 1 (kiçilir). Əgər 0 versəniz, element heç kiçilməyəcək.</p>
+                <div class="code-box">
+                    <div class="code-h"><span class="code-t">flex-shrink</span><button class="cbtn"
+                            onclick="cp(this)">copy</button></div>
+                    <pre><span class="k">.sidebar</span> {
+  <span class="p2">flex-shrink</span>: <span class="v">0</span>;   <span class="cm">/* Bu element heç kiçilməsin */</span>
+  <span class="p2">width</span>: <span class="v">250px</span>;     <span class="cm">/* Həmişə 250px qalsın */</span>
+}</pre>
+                </div>
+
+                <p class="p"><strong>flex-basis</strong> — Elementin <strong>başlanğıc ölçüsü</strong>. Width-ə
+                    bənzəyir, amma Flex kontekstində daha prioritetlidir.</p>
+                <div class="code-box">
+                    <div class="code-h"><span class="code-t">flex-basis</span><button class="cbtn"
+                            onclick="cp(this)">copy</button></div>
+                    <pre><span class="k">.item</span> { <span class="p2">flex-basis</span>: <span class="v">200px</span>; }  <span class="cm">/* Başlanğıc eni 200px */</span></pre>
+                </div>
+
+                <p class="p"><strong>flex (qısaltma)</strong> — Üçünü birlikdə yazmaq olar:</p>
+                <div class="code-box">
+                    <div class="code-h"><span class="code-t">flex: grow shrink basis</span><button class="cbtn"
+                            onclick="cp(this)">copy</button></div>
+                    <pre><span class="k">.item</span> { <span class="p2">flex</span>: <span class="v">1</span>; }           <span class="cm">/* flex-grow:1, shrink:1, basis:0 — Bərabər paylaş */</span>
+<span class="k">.item</span> { <span class="p2">flex</span>: <span class="v">0 0 300px</span>; }   <span class="cm">/* Böyümə, kiçilmə, sabit 300px */</span>
+<span class="k">.item</span> { <span class="p2">flex</span>: <span class="v">2 1 auto</span>; }    <span class="cm">/* 2 pay al, kiçilə bilər, auto ölçü */</span></pre>
+                </div>
+                <div class="warn">
+                    <div class="warn-t">⚠️ Ən çox istifadə olunan</div>
+                    <p><code>flex: 1</code> — Bu, "bütün boş yeri bərabər paylaş" deməkdir. Əgər 3 elementə
+                        <code>flex: 1</code> versəniz, hər biri bərabər genişlikdə olacaq.</p>
+                </div>
+                <div class="preview">
+                    <div class="pv-h">👁 Hər üçünə flex: 1 (bərabər paylaşım)</div>
+                    <div class="pv-b" style="padding:15px">
+                        <div style="display:flex;gap:8px;background:#f1f5f9;padding:10px;border-radius:8px">
+                            <div class="fb" style="background:#8b5cf6;flex:1">flex: 1</div>
+                            <div class="fb" style="background:#0ea5e9;flex:1">flex: 1</div>
+                            <div class="fb" style="background:#10b981;flex:1">flex: 1</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ALIGN-SELF & ORDER -->
+            <div class="sec" id="s9"><span class="sec-num">BÖLMƏ 09</span>
+                <h2>align-self & order</h2>
+                <p class="p"><strong>align-self</strong> — Tək bir elementi digərlərindən fərqli hizalamaq üçün istifadə
+                    olunur. Ata ementdəki <code>align-items</code> dəyərini aşır.</p>
+                <div class="code-box">
+                    <div class="code-h"><span class="code-t">align-self</span><button class="cbtn"
+                            onclick="cp(this)">copy</button></div>
+                    <pre><span class="k">.container</span> { <span class="p2">align-items</span>: <span class="v">flex-start</span>; } <span class="cm">/* Hamısı yuxarıda */</span>
+<span class="k">.xususi</span>    { <span class="p2">align-self</span>: <span class="v">flex-end</span>; }   <span class="cm">/* Yalnız bu aşağıda */</span></pre>
+                </div>
+                <div class="preview">
+                    <div class="pv-h">👁 align-self: flex-end (2-ci element aşağıda)</div>
+                    <div class="pv-b" style="padding:15px">
+                        <div
+                            style="display:flex;align-items:flex-start;height:100px;gap:10px;background:#f1f5f9;padding:10px;border-radius:8px">
+                            <div class="fb" style="background:#8b5cf6">Normal</div>
+                            <div class="fb" style="background:#ef4444;align-self:flex-end">align-self: end</div>
+                            <div class="fb" style="background:#10b981">Normal</div>
+                        </div>
+                    </div>
+                </div>
+
+                <p class="p"><strong>order</strong> — HTML-i dəyişmədən elementlərin <strong>vizual sırasını</strong>
+                    dəyişir. Default: 0. Kiçik rəqəm əvvəl gəlir.</p>
+                <div class="code-box">
+                    <div class="code-h"><span class="code-t">order</span><button class="cbtn"
+                            onclick="cp(this)">copy</button></div>
+                    <pre><span class="k">.birinci</span> { <span class="p2">order</span>: <span class="v">3</span>; }  <span class="cm">/* HTML-də birinci, amma ekranda sonuncu */</span>
+<span class="k">.ikinci</span>  { <span class="p2">order</span>: <span class="v">1</span>; }  <span class="cm">/* Ekranda birinci */</span>
+<span class="k">.ucuncu</span>  { <span class="p2">order</span>: <span class="v">2</span>; }  <span class="cm">/* Ekranda ikinci */</span></pre>
+                </div>
+                <div class="preview">
+                    <div class="pv-h">👁 order ilə sıra dəyişikliyi (HTML: A,B,C → Ekran: B,C,A)</div>
+                    <div class="pv-b" style="padding:15px">
+                        <div style="display:flex;gap:10px;background:#f1f5f9;padding:10px;border-radius:8px">
+                            <div class="fb" style="background:#8b5cf6;order:3">A (order:3)</div>
+                            <div class="fb" style="background:#0ea5e9;order:1">B (order:1)</div>
+                            <div class="fb" style="background:#10b981;order:2">C (order:2)</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- REAL NÜMUNƏ -->
+            <div class="sec" id="s10"><span class="sec-num">BÖLMƏ 10</span>
+                <h2>Real nümunə: Navbar Flexbox ilə</h2>
+                <p class="p">Gəlin öyrəndiyimiz butun Flexbox biliklərini birləşdirərək sadə bir <strong>naviqasiya
+                        paneli</strong> (Navbar) yazaq:</p>
+                <div class="code-box">
+                    <div class="code-h"><span class="code-t">Navbar kodu</span><button class="cbtn"
+                            onclick="cp(this)">copy</button></div>
+                    <pre><span class="k">.navbar</span> {
+  <span class="p2">display</span>: <span class="v">flex</span>;
+  <span class="p2">justify-content</span>: <span class="v">space-between</span>;  <span class="cm">/* Logo sola, linklər sağa */</span>
+  <span class="p2">align-items</span>: <span class="v">center</span>;            <span class="cm">/* Şaquli orta */</span>
+  <span class="p2">padding</span>: <span class="v">12px 24px</span>;
+  <span class="p2">background</span>: <span class="v">white</span>;
+  <span class="p2">box-shadow</span>: <span class="v">0 2px 8px rgba(0,0,0,0.1)</span>;
+}
+
+<span class="k">.nav-links</span> {
+  <span class="p2">display</span>: <span class="v">flex</span>;     <span class="cm">/* Linklər də yan-yana */</span>
+  <span class="p2">gap</span>: <span class="v">20px</span>;
+}</pre>
+                </div>
+                <div class="preview">
+                    <div class="pv-h">👁 Navbar nəticəsi</div>
+                    <div class="pv-b" style="padding:0">
+                        <div
+                            style="display:flex;justify-content:space-between;align-items:center;padding:12px 24px;background:white;box-shadow:0 2px 8px rgba(0,0,0,0.1)">
+                            <div style="font-weight:800;color:#8b5cf6;font-size:18px">MySite</div>
+                            <div style="display:flex;gap:20px;font-size:14px;color:#4a5568">
+                                <span>Ana Səhifə</span>
+                                <span>Haqqında</span>
+                                <span>Əlaqə</span>
+                            </div>
+                            <div
+                                style="background:#8b5cf6;color:white;padding:8px 16px;border-radius:6px;font-size:12px;font-weight:700">
+                                Qeydiyyat</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="info" style="border-left-color: var(--a3)">
+                    <div class="info-t" style="color:var(--a3)">🎉 Part 4 tamamlandı!</div>
+                    <p>Display, Position və Flexbox-un bütün xüsusiyyətlərini ətraflı öyrəndiniz. Son hissədə
+                        (<strong>Part 5</strong>) CSS Grid, transitions, animasiyalar və transform-ları öyrənəcəksiniz!
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </main>
+    <script>
+        window.addEventListener('scroll', () => { const s = document.documentElement.scrollTop, h = document.documentElement.scrollHeight - document.documentElement.clientHeight; document.getElementById('prog').style.width = (s / h * 100) + '%' });
+        const secs = document.querySelectorAll('.sec'), nls = document.querySelectorAll('#sb .nl');
+        const obs = new IntersectionObserver(entries => { entries.forEach(e => { if (e.isIntersecting) { nls.forEach(l => l.classList.remove('active')); const a = document.querySelector(`#sb .nl[href="#${e.target.id}"]`); if (a) a.classList.add('active') } }) }, { threshold: 0.15 });
+        secs.forEach(s => obs.observe(s));
+        function cp(btn) { navigator.clipboard.writeText(btn.closest('.code-box').querySelector('pre').innerText).then(() => { btn.textContent = '✓ kopyalandı'; setTimeout(() => btn.textContent = 'copy', 2000) }) }
+    </script>
+</body>
+
+</html>

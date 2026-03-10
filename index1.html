@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="az">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Dərslik — Part 1: CSS nədir? Əsaslar, Sintaksis, Seçicilər</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Sora:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg: #05070a;
+            --s1: #0b0e14;
+            --s2: #141922;
+            --s3: #1c2533;
+            --border: #1e293b;
+            --a1: #8b5cf6;
+            --a2: #0ea5e9;
+            --a3: #10b981;
+            --a4: #f59e0b;
+            --a5: #ef4444;
+            --text: #f8fafc;
+            --t2: #94a3b8;
+            --t3: #475569;
+            --sw: 300px;
+        }
+
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            font-family: 'Sora', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            display: flex;
+            min-height: 100vh
+        }
+
+        #sb {
+            width: var(--sw);
+            min-height: 100vh;
+            background: var(--s1);
+            border-right: 1px solid var(--border);
+            position: fixed;
+            top: 0;
+            left: 0;
+            overflow-y: auto;
+            z-index: 100
+        }
+
+        .sb-top {
+            padding: 24px 20px;
+            border-bottom: 1px solid var(--border);
+            background: var(--s1);
+            position: sticky;
+            top: 0;
+            z-index: 10
+        }
+
+        .sb-logo {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 15px;
+            font-weight: 800;
+            color: var(--a1);
+            display: flex;
+            align-items: center;
+            gap: 8px
+        }
+
+        .sb-logo span {
+            color: var(--text)
+        }
+
+        .nc {
+            padding: 12px 0
+        }
+
+        .nc-t {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--t3);
+            padding: 0 20px;
+            margin-bottom: 6px;
+            font-weight: 700
+        }
+
+        .nl {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 7px 20px;
+            color: var(--t2);
+            text-decoration: none;
+            font-size: 13px;
+            border-left: 3px solid transparent;
+            transition: 0.2s
+        }
+
+        .nl:hover {
+            color: var(--text);
+            background: var(--s2);
+            border-left-color: var(--a1)
+        }
+
+        .nl.active {
+            color: var(--a1);
+            background: rgba(139, 92, 246, 0.08);
+            border-left-color: var(--a1);
+            font-weight: 600
+        }
+
+        .nn {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            color: var(--t3);
+            width: 20px
+        }
+
+        #main {
+            margin-left: var(--sw);
+            flex: 1;
+            padding-bottom: 120px
+        }
+
+        .hero {
+            padding: 70px 60px 50px;
+            border-bottom: 1px solid var(--border);
+            background: radial-gradient(circle at 80% 20%, rgba(139, 92, 246, 0.12), transparent 50%), var(--bg)
+        }
+
+        .h-tag {
+            display: inline-block;
+            padding: 4px 14px;
+            background: rgba(139, 92, 246, 0.1);
+            border: 1px solid rgba(139, 92, 246, 0.25);
+            color: var(--a1);
+            font-size: 11px;
+            font-weight: 700;
+            border-radius: 100px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 16px
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            font-weight: 900;
+            letter-spacing: -2.5px;
+            line-height: 1.05;
+            margin-bottom: 14px
+        }
+
+        .hero h1 em {
+            font-style: normal;
+            color: var(--a1)
+        }
+
+        .hero p {
+            font-size: 17px;
+            color: var(--t2);
+            max-width: 620px;
+            line-height: 1.7;
+            font-weight: 300
+        }
+
+        .content {
+            padding: 0 60px
+        }
+
+        .sec {
+            padding: 60px 0 30px;
+            border-bottom: 1px solid var(--border)
+        }
+
+        .sec-num {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            color: var(--a1);
+            margin-bottom: 10px;
+            display: block;
+            font-weight: 700
+        }
+
+        .sec h2 {
+            font-size: 30px;
+            font-weight: 900;
+            letter-spacing: -1px;
+            margin-bottom: 16px
+        }
+
+        .p {
+            font-size: 15.5px;
+            color: var(--t2);
+            line-height: 1.85;
+            margin-bottom: 18px;
+            max-width: 780px
+        }
+
+        .p strong {
+            color: var(--text)
+        }
+
+        .p code {
+            background: var(--s2);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 13px;
+            color: var(--a4)
+        }
+
+        .info {
+            background: var(--s1);
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--a2);
+            border-radius: 10px;
+            padding: 20px 24px;
+            margin: 20px 0
+        }
+
+        .info-t {
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            color: var(--a2);
+            margin-bottom: 6px;
+            letter-spacing: 1px
+        }
+
+        .info p {
+            font-size: 14.5px;
+            color: var(--t2);
+            line-height: 1.7
+        }
+
+        .warn {
+            background: rgba(245, 158, 11, 0.04);
+            border: 1px solid rgba(245, 158, 11, 0.15);
+            border-left: 4px solid var(--a4);
+            border-radius: 10px;
+            padding: 20px 24px;
+            margin: 20px 0
+        }
+
+        .warn-t {
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            color: var(--a4);
+            margin-bottom: 6px;
+            letter-spacing: 1px
+        }
+
+        .warn p {
+            font-size: 14.5px;
+            color: var(--t2);
+            line-height: 1.7
+        }
+
+        .code-box {
+            background: #080b11;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 20px 0
+        }
+
+        .code-h {
+            padding: 10px 18px;
+            background: var(--s2);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border)
+        }
+
+        .code-t {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            color: var(--t3);
+            text-transform: uppercase;
+            letter-spacing: 1px
+        }
+
+        .cbtn {
+            background: var(--s3);
+            border: 1px solid var(--border);
+            color: var(--t2);
+            font-size: 10px;
+            padding: 3px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: 0.2s
+        }
+
+        .cbtn:hover {
+            background: var(--a1);
+            color: #fff;
+            border-color: var(--a1)
+        }
+
+        pre {
+            padding: 20px 22px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 13.5px;
+            line-height: 1.75;
+            overflow-x: auto
+        }
+
+        .k {
+            color: #c084fc
+        }
+
+        .p2 {
+            color: #fbbf24
+        }
+
+        .v {
+            color: #38bdf8
+        }
+
+        .cm {
+            color: #475569;
+            font-style: italic
+        }
+
+        .tg {
+            color: #86efac
+        }
+
+        .str {
+            color: #fda4af
+        }
+
+        .preview {
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 20px 0
+        }
+
+        .pv-h {
+            padding: 8px 16px;
+            background: var(--s2);
+            font-size: 10px;
+            color: var(--a3);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 1px solid var(--border)
+        }
+
+        .pv-b {
+            padding: 30px;
+            background: #fff;
+            color: #333;
+            min-height: 60px
+        }
+
+        #prog {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--a1), var(--a2));
+            z-index: 1000;
+            width: 0
+        }
+    </style>
+</head>
+
+<body>
+    <div id="prog"></div>
+
+    <nav id="sb">
+        <div class="sb-top">
+            <div class="sb-logo">
+                <svg width="22" height="22" viewBox="0 0 100 100" fill="none">
+                    <rect width="100" height="100" rx="22" fill="#8b5cf6" />
+                    <path d="M30 30H70V42H42V58H70V70H30V30Z" fill="white" />
+                </svg>
+                <span>CSS Dərslik</span>
+            </div>
+        </div>
+        <div class="nc">
+            <div class="nc-t">Kurs Planı</div>
+            <a class="nl active" href="index1.html"><span class="nn">01</span>CSS nədir? Əsaslar</a>
+            <a class="nl" href="index2.html"><span class="nn">02</span>Box Model & Rənglər</a>
+            <a class="nl" href="index3.html"><span class="nn">03</span>Şrift, Ölçü, Dəyişən</a>
+            <a class="nl" href="index4.html"><span class="nn">04</span>Display, Position, Flex</a>
+            <a class="nl" href="index5.html"><span class="nn">05</span>Grid & Animasiya</a>
+        </div>
+        <div class="nc">
+            <div class="nc-t">Bu Hissədə</div>
+            <a class="nl" href="#s1"><span class="nn">·</span>CSS nədir?</a>
+            <a class="nl" href="#s2"><span class="nn">·</span>CSS necə yazılır?</a>
+            <a class="nl" href="#s3"><span class="nn">·</span>Sintaksis qaydaları</a>
+            <a class="nl" href="#s4"><span class="nn">·</span>Element seçicilər</a>
+            <a class="nl" href="#s5"><span class="nn">·</span>Class seçici (.)</a>
+            <a class="nl" href="#s6"><span class="nn">·</span>ID seçici (#)</a>
+            <a class="nl" href="#s7"><span class="nn">·</span>Qrup seçicilər</a>
+            <a class="nl" href="#s8"><span class="nn">·</span>Cascade nədir?</a>
+            <a class="nl" href="#s9"><span class="nn">·</span>Specificity (Güc xalı)</a>
+            <a class="nl" href="#s10"><span class="nn">·</span>!important</a>
+        </div>
+    </nav>
+
+    <main id="main">
+        <div class="hero">
+            <div class="h-tag">Part 1 / 5 — Başlanğıc</div>
+            <h1>CSS nədir və necə <em>işləyir?</em></h1>
+            <p>Bu dərslikdə sıfırdan başlayaraq CSS-in nə olduğunu, necə yazıldığını, seçiciləri və stillərin bir-birini
+                necə üstələdiyini öyrənəcəksiniz.</p>
+        </div>
+
+        <div class="content">
+
+            <!-- ============ BÖLMƏ 1: CSS NƏDİR ============ -->
+            <div class="sec" id="s1">
+                <span class="sec-num">BÖLMƏ 01</span>
+                <h2>CSS nədir?</h2>
+                <p class="p">CSS sözü <strong>Cascading Style Sheets</strong> deməkdir, yəni "Kaskad Stil Vərəqləri".
+                    CSS veb-səhifələrin <strong>görünüşünü</strong> idarə edən bir dildir.</p>
+                <p class="p">HTML sizin səhifənizin <strong>skeletini</strong> (başlıqlar, abzaslar, şəkillər) yaradır.
+                    CSS isə bu skeletin <strong>üstündən paltar geydirir</strong> — rəng verir, ölçüsünü dəyişir, arxa
+                    fon qoyur, boşluqlar əlavə edir.</p>
+                <p class="p">Sadə dildə desək:</p>
+
+                <div class="info">
+                    <div class="info-t">💡 Misal</div>
+                    <p><strong>HTML</strong> = Evin divarları, damı, qapıları (quruluş).<br>
+                        <strong>CSS</strong> = Divarların rəngi, mebelin yeri, pərdələr (dizayn).
+                    </p>
+                </div>
+
+                <p class="p">CSS olmadan bütün saytlar sadəcə qara mətndən ibarət olardı. CSS sayəsində biz rəngli,
+                    gözəl və müasir saytlar yarada bilirik.</p>
+            </div>
+
+            <!-- ============ BÖLMƏ 2: CSS NECƏ YAZILIR ============ -->
+            <div class="sec" id="s2">
+                <span class="sec-num">BÖLMƏ 02</span>
+                <h2>CSS-i necə yazırıq? (3 üsul)</h2>
+                <p class="p">CSS-i HTML faylınıza 3 fərqli yolla əlavə edə bilərsiniz. Gəlin hər birini nümunə ilə
+                    görək.</p>
+
+                <p class="p"><strong>1. Inline (Sətirdaxili) CSS:</strong> Birbaşa HTML teqinin içinə
+                    <code>style=""</code> ilə yazılır. Kiçik düzəlişlər üçün istifadə olunur, amma böyük proyektlərdə
+                    <strong>tövsiyə olunmur</strong>.</p>
+                <div class="code-box">
+                    <div class="code-h"><span class="code-t">Inline CSS nümunəsi</span><button class="cbtn"
+                            onclick="cp(this)">copy</button></div>
+                    <pre><span class="tg">&lt;p</span> <span class="p2">style</span>=<span class="str">"color: red; font-size: 20px;"</span><span class="tg">&gt;</span>Bu qırmızı mətndir<span class="tg">&lt;/p&gt;</span></pre>
+                </div>
+
+                <p class="p"><strong>2. Internal (Daxili) CSS:</strong> HTML faylının <code>&lt;head&gt;</code>
+                    hissəsindəki <code>&lt;style&gt;</code> teqi içinə yazılır. Tək səhifəli layihələr üçün
+                    əlverişlidir.</p>
+                <div class="code-box">
+                    <div class="code-h"><span class="code-t">Internal CSS nümunəsi</span><button class="cbtn"
+                            onclick="cp(this)">copy</button></div>
+                    <pre><span class="tg">&lt;head&gt;</span>
+  <span class="tg">&lt;style&gt;</span>
+    <span class="k">p</span> {
+      <span class="p2">color</span>: <span class="v">blue</span>;
+      <span class="p2">font-size</span>: <span class="v">18px</span>;
+    }
+  <span class="tg">&lt;/style&gt;</span>
+<span class="tg">&lt;/head&gt;</span></pre>
+                </div>
+
+                <p class="p"><strong>3. External (Xarici) CSS:</strong> Ayrıca bir <code>.css</code> faylı yaradılır və
+                    HTML-ə <code>&lt;link&gt;</code> ilə bağlanır. <strong>Ən yaxşı üsul budur!</strong> Çünki bir CSS
+                    faylı ilə çoxlu HTML səhifələrinə stil verə bilərsiniz.</p>
+                <div class="code-box">
+                    <div class="code-h"><span class="code-t">External CSS — HTML faylında</span><button class="cbtn"
+                            onclick="cp(this)">copy</button></div>
+                    <pre><span class="tg">&lt;head&gt;</span>
+  <span class="tg">&lt;link</span> <span class="p2">rel</span>=<span class="str">"stylesheet"</span> <span class="p2">href</span>=<span class="str">"style.css"</span><span class="tg">&gt;</span>
+<span class="tg">&lt;/head&gt;</span></pre>
+                </div>
+                <div class="code-box">
+                    <div class="code-h"><span class="code-t">External CSS — style.css faylında</span><button
+                            class="cbtn" onclick="cp(this)">copy</button></div>
+                    <pre><span class="k">p</span> {
+  <span class="p2">color</span>: <span class="v">green</span>;
+  <span class="p2">font-size</span>: <span class="v">16px</span>;
+}</pre>
+                </div>
+            </div>
+
+            <!-- ============ BÖLMƏ 3: SİNTAKSİS ============ -->
+            <div class="sec" id="s3">
+                <span class="sec-num">BÖLMƏ 03</span>
+                <h2>CSS Sintaksisi (Yazılış qaydası)</h2>
+                <p class="p">CSS kodu 3 hissədən ibarətdir: <strong>Seçici (Selector)</strong>, <strong>Xüsusiyyət
+                        (Property)</strong> və <strong>Dəyər (Value)</strong>.</p>
+
+                <div class="code-box">
+                    <div class="code-h"><span class="code-t">CSS Sintaksisi</span><button class="cbtn"
+                            onclick="cp(this)">copy</button></div>
+                    <pre><span class="k">seçici</span> {
+  <span class="p2">xüsusiyyət</span>: <span class="v">dəyər</span>;
+}</pre>
+                </div>
+
+                <p class="p">Gəlin bunu real nümunə ilə başa düşək:</p>
+                <div class="code-box">
+                    <div class="code-h"><span class="code-t">Real nümunə</span><button class="cbtn"
+                            onclick="cp(this)">copy</button></div>
+                    <pre><span class="k">h1</span> {
+  <span class="p2">color</span>: <span class="v">red</span>;         <span class="cm">/* Mətn rəngi qırmızı olsun */</span>
+  <span class="p2">font-size</span>: <span class="v">32px</span>;   <span class="cm">/* Şrift ölçüsü 32 piksel */</span>
+  <span class="p2">text-align</span>: <span class="v">center</span>; <span class="cm">/* Mətni ortala */</span>
+}</pre>
+                </div>
+
+                <div class="info">
+                    <div class="info-t">📌 Yadda saxla</div>
+                    <p>• Hər bir xüsusiyyət <code>:</code> (iki nöqtə) ilə dəyərdən ayrılır.<br>
+                        • Hər sətirin sonunda <code>;</code> (nöqtəli vergül) qoyulmalıdır.<br>
+                        • Fiqurlu mötərizələr <code>{ }</code> arasına bir neçə xüsusiyyət yaza bilərsiniz.</p>
+                </div>
+            </div>
+
+            <!-- ============ BÖLMƏ 4: ELEMENT SEÇİCİLƏR ============ -->
+            <div class="sec" id="s4">
+                <span class="sec-num">BÖLMƏ 04</span>
+                <h2>Element Seçiciləri (Tag Selectors)</h2>
+                <p class="p">Ən sadə seçici HTML teqinin adını yazmaqla olur. Bu zaman <strong>həmin teqin bütün
+                        nümunələri</strong> stil alacaq.</p>
+
+                <div class="code-box">
+                    <div class="code-h"><span class="code-t">Bütün h1 başlıqlarını dəyiş</span><button class="cbtn"
+                            onclick="cp(this)">copy</button></div>
+                    <pre><span class="k">h1</span> {
+  <span class="p2">color</span>: <span class="v">darkblue</span>;
+  <span class="p2">font-size</span>: <span class="v">36px</span>;
+}</pre>
+                </div>
+                <div class="preview">
+                    <div class="pv-h">👁 Nəticə</div>
+                    <div class="pv-b">
+                        <h1 style="color:darkblue; font-size:36px; margin:0">Bu bir başlıqdır</h1>
+                    </div>
+                </div>
+
+                <div class="code-box">
+                    <div class="code-h"><span class="code-t">Bütün abzasları dəyiş</span><button class="cbtn"
+                            onclick="cp(this)">copy</button></div>
+                    <pre><span class="k">p</span> {
+  <span class="p2">color</span>: <span class="v">gray</span>;
+  <span class="p2">font-size</span>: <span class="v">14px</span>;
+  <span class="p2">line-height</span>: <span class="v">1.8</span>;  <span class="cm">/* Sətir aralığı */</span>
+}</pre>
+                </div>
+                <div class="preview">
+                    <div class="pv-h">👁 Nəticə</div>
+                    <div class="pv-b">
+                        <p style="color:gray; font-size:14px; line-height:1.8; margin:0">Bu bir abzasdır. Bütün p
+                            teqləri bu stili alacaq.</p>
+                    </div>
+                </div>
+
+                <p class="p">Digər element seçici nümunələri: <code>a</code> (linklər), <code>div</code> (bölmə),
+                    <code>img</code> (şəkil), <code>ul</code> (siyahı), <code>body</code> (bütün səhifə).</p>
+            </div>
+
+            <!-- ============ BÖLMƏ 5: CLASS SEÇİCİ ============ -->
+            <div class="sec" id="s5">
+                <span class="sec-num">BÖLMƏ 05</span>
+                <h2>Class Seçici ( . nöqtə ilə)</h2>
+                <p class="p">Bəzən bütün <code>p</code> teqlərinə deyil, yalnız <strong>müəyyən bir neçəsinə</strong>
+                    stil vermək istəyirsiniz. Bunun üçün <strong>class</strong> istifadə olunur.</p>
+                <p class="p">HTML-də elementə <code>class="ad"</code> verilir, CSS-də isə <code>.ad</code> (nöqtə ilə)
+                    yazılır:</p>
+
+                <div class="code-box">
+                    <div class="code-h"><span class="code-t">HTML</span><button class="cbtn"
+                            onclick="cp(this)">copy</button></div>
+                    <pre><span class="tg">&lt;p</span> <span class="p2">class</span>=<span class="str">"qirmizi"</span><span class="tg">&gt;</span>Bu qırmızıdır<span class="tg">&lt;/p&gt;</span>
+<span class="tg">&lt;p&gt;</span>Bu normal abzasdır<span class="tg">&lt;/p&gt;</span>
+<span class="tg">&lt;p</span> <span class="p2">class</span>=<span class="str">"qirmizi"</span><span class="tg">&gt;</span>Bu da qırmızıdır<span class="tg">&lt;/p&gt;</span></pre>
+                </div>
+                <div class="code-box">
+                    <div class="code-h"><span class="code-t">CSS</span><button class="cbtn"
+                            onclick="cp(this)">copy</button></div>
+                    <pre><span class="k">.qirmizi</span> {
+  <span class="p2">color</span>: <span class="v">red</span>;
+}</pre>
+                </div>
+                <div class="preview">
+                    <div class="pv-h">👁 Nəticə</div>
+                    <div class="pv-b">
+                        <p style="color:red; margin:4px 0">Bu qırmızıdır</p>
+                        <p style="margin:4px 0">Bu normal abzasdır</p>
+                        <p style="color:red; margin:4px 0">Bu da qırmızıdır</p>
+                    </div>
+                </div>
+
+                <p class="p">Bir elementə <strong>bir neçə class</strong> də vermək olar:</p>
+                <div class="code-box">
+                    <div class="code-h"><span class="code-t">Bir neçə class</span><button class="cbtn"
+                            onclick="cp(this)">copy</button></div>
+                    <pre><span class="tg">&lt;p</span> <span class="p2">class</span>=<span class="str">"boyuk qirmizi"</span><span class="tg">&gt;</span>Həm böyük, həm qırmızı<span class="tg">&lt;/p&gt;</span>
+
+<span class="k">.boyuk</span> { <span class="p2">font-size</span>: <span class="v">24px</span>; }
+<span class="k">.qirmizi</span> { <span class="p2">color</span>: <span class="v">red</span>; }</pre>
+                </div>
+
+                <div class="warn">
+                    <div class="warn-t">⚠️ Diqqət</div>
+                    <p>Class adlarında boşluq olmaz! Məsələn <code>class="menim btn"</code> yazsanız, bu 2 ayrı
+                        class-dır: "menim" və "btn". Əgər uzun ad istəyirsinizsə, tire istifadə edin:
+                        <code>class="menim-btn"</code>.</p>
+                </div>
+            </div>
+
+            <!-- ============ BÖLMƏ 6: ID SEÇİCİ ============ -->
+            <div class="sec" id="s6">
+                <span class="sec-num">BÖLMƏ 06</span>
+                <h2>ID Seçici ( # işarəsi ilə)</h2>
+                <p class="p">ID seçicisi <strong>yalnız bir element</strong> üçün istifadə olunur. Hər bir ID səhifədə
+                    <strong>unikal</strong> (təkrarolunmaz) olmalıdır.</p>
+                <p class="p">HTML-də <code>id="ad"</code>, CSS-də <code>#ad</code> yazılır:</p>
+
+                <div class="code-box">
+                    <div class="code-h"><span class="code-t">HTML + CSS</span><button class="cbtn"
+                            onclick="cp(this)">copy</button></div>
+                    <pre><span class="cm">&lt;!-- HTML --&gt;</span>
+<span class="tg">&lt;h1</span> <span class="p2">id</span>=<span class="str">"basliq"</span><span class="tg">&gt;</span>Əsas Başlıq<span class="tg">&lt;/h1&gt;</span>
+
+<span class="cm">/* CSS */</span>
+<span class="k">#basliq</span> {
+  <span class="p2">color</span>: <span class="v">purple</span>;
+  <span class="p2">text-align</span>: <span class="v">center</span>;
+  <span class="p2">font-size</span>: <span class="v">40px</span>;
+}</pre>
+                </div>
+                <div class="preview">
+                    <div class="pv-h">👁 Nəticə</div>
+                    <div class="pv-b">
+                        <h1 style="color:purple; text-align:center; font-size:40px; margin:0">Əsas Başlıq</h1>
+                    </div>
+                </div>
+
+                <div class="info">
+                    <div class="info-t">📌 Class vs ID — Fərq nədir?</div>
+                    <p><strong>Class (.)</strong> — Eyni class bir neçə elementə verilə bilər. Məsələn 10 düymənin
+                        hamısına <code>class="btn"</code>.<br>
+                        <strong>ID (#)</strong> — Hər ID yalnız 1 dəfə istifadə olunur. Məsələn saytın əsas başlığı:
+                        <code>id="main-title"</code>.
+                    </p>
+                </div>
+            </div>
+
+            <!-- ============ BÖLMƏ 7: QRUP SEÇİCİLƏR ============ -->
+            <div class="sec" id="s7">
+                <span class="sec-num">BÖLMƏ 07</span>
+                <h2>Qrup Seçicilər (Vergül ilə)</h2>
+                <p class="p">Əgər bir neçə elementə <strong>eyni stili</strong> vermək istəyirsinizsə, onları
+                    <strong>vergül</strong> ilə ayırın:</p>
+
+                <div class="code-box">
+                    <div class="code-h"><span class="code-t">Kodu qısaltmaq</span><button class="cbtn"
+                            onclick="cp(this)">copy</button></div>
+                    <pre><span class="cm">/* Bunu belə yazmaq əvəzinə: */</span>
+<span class="k">h1</span> { <span class="p2">color</span>: <span class="v">navy</span>; }
+<span class="k">h2</span> { <span class="p2">color</span>: <span class="v">navy</span>; }
+<span class="k">h3</span> { <span class="p2">color</span>: <span class="v">navy</span>; }
+
+<span class="cm">/* Belə qısaltmaq olar: */</span>
+<span class="k">h1, h2, h3</span> {
+  <span class="p2">color</span>: <span class="v">navy</span>;
+}</pre>
+                </div>
+                <p class="p">Bu üsulda həm element, həm class, həm ID seçicilərini qarışıq istifadə edə bilərsiniz:</p>
+                <div class="code-box">
+                    <div class="code-h"><span class="code-t">Qarışıq qrup</span><button class="cbtn"
+                            onclick="cp(this)">copy</button></div>
+                    <pre><span class="k">h1, .subtitle, #footer</span> {
+  <span class="p2">font-family</span>: <span class="v">Arial, sans-serif</span>;
+}</pre>
+                </div>
+            </div>
+
+            <!-- ============ BÖLMƏ 8: CASCADE ============ -->
+            <div class="sec" id="s8">
+                <span class="sec-num">BÖLMƏ 08</span>
+                <h2>Cascade nədir? (Stillərin üstünlüyü)</h2>
+                <p class="p">CSS-in adındakı <strong>"Cascading"</strong> sözü "kaskad" (şəlalə) deməkdir. Bu o deməkdir
+                    ki, eyni elementə bir neçə yerdən stil verilə bilər və brauzer <strong>qaydaya əsasən</strong> ən
+                    güclü olanı seçir.</p>
+
+                <p class="p">Məsələn, bir <code>p</code> elementinə 2 fərqli yerdən rəng verilib:</p>
+                <div class="code-box">
+                    <div class="code-h"><span class="code-t">Cascade nümunə</span><button class="cbtn"
+                            onclick="cp(this)">copy</button></div>
+                    <pre><span class="k">p</span> {
+  <span class="p2">color</span>: <span class="v">blue</span>;  <span class="cm">/* 1-ci qaydadan */</span>
+}
+
+<span class="k">p</span> {
+  <span class="p2">color</span>: <span class="v">red</span>;   <span class="cm">/* 2-ci qaydadan */</span>
+}</pre>
+                </div>
+
+                <p class="p">Bu halda mətn <strong>qırmızı</strong> olacaq. Çünki eyni gücdə olan 2 qayda olduqda,
+                    <strong>sonuncu yazılan qalib gəlir</strong>. Bu, CSS-in əsas qaydalarından biridir.</p>
+            </div>
+
+            <!-- ============ BÖLMƏ 9: SPECİFİCİTY ============ -->
+            <div class="sec" id="s9">
+                <span class="sec-num">BÖLMƏ 09</span>
+                <h2>Specificity (Güc xalı)</h2>
+                <p class="p">Bəzən eyni elementə fərqli seçicilərdən stil verilir. Bu zaman brauzer hansı seçicinin
+                    <strong>daha güclü</strong> olduğuna baxır. Buna <strong>Specificity</strong> (güc xalı) deyilir.
+                </p>
+
+                <p class="p">Güc sırası belədir (aşağıdan yuxarıya güclənir):</p>
+                <div class="info">
+                    <div class="info-t">📊 Güc pilləsi</div>
+                    <p>
+                        1️⃣ <strong>Element seçici</strong> (p, h1, div) → Ən zəif<br>
+                        2️⃣ <strong>Class seçici</strong> (.btn, .red) → Orta güclü<br>
+                        3️⃣ <strong>ID seçici</strong> (#header) → Çox güclü<br>
+                        4️⃣ <strong>Inline style</strong> (style="...") → Ən güclü<br>
+                    </p>
+                </div>
+
+                <div class="code-box">
+                    <div class="code-h"><span class="code-t">Specificity nümunəsi</span><button class="cbtn"
+                            onclick="cp(this)">copy</button></div>
+                    <pre><span class="cm">&lt;!-- HTML --&gt;</span>
+<span class="tg">&lt;p</span> <span class="p2">class</span>=<span class="str">"test"</span> <span class="p2">id</span>=<span class="str">"xususi"</span><span class="tg">&gt;</span>Bu hansı rəngdə olacaq?<span class="tg">&lt;/p&gt;</span>
+
+<span class="cm">/* CSS */</span>
+<span class="k">p</span>       { <span class="p2">color</span>: <span class="v">blue</span>;   }  <span class="cm">/* Element — zəif */</span>
+<span class="k">.test</span>   { <span class="p2">color</span>: <span class="v">green</span>;  }  <span class="cm">/* Class — orta */</span>
+<span class="k">#xususi</span> { <span class="p2">color</span>: <span class="v">red</span>;    }  <span class="cm">/* ID — güclü ✓ */</span></pre>
+                </div>
+                <div class="preview">
+                    <div class="pv-h">👁 Nəticə — ID qalib gəlir</div>
+                    <div class="pv-b">
+                        <p style="color:red; margin:0; font-size:16px">Bu hansı rəngdə olacaq? → QIRMIZI (ID qalib
+                            gəldi)</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ============ BÖLMƏ 10: !IMPORTANT ============ -->
+            <div class="sec" id="s10">
+                <span class="sec-num">BÖLMƏ 10</span>
+                <h2>!important — Son çarə</h2>
+                <p class="p"><code>!important</code> istənilən qaydanı bütün digər qaydalardan güclü edir. Amma bunu
+                    <strong>çox nadir hallarda</strong> istifadə edin, çünki kodu çaşdırır.</p>
+
+                <div class="code-box">
+                    <div class="code-h"><span class="code-t">!important nümunəsi</span><button class="cbtn"
+                            onclick="cp(this)">copy</button></div>
+                    <pre><span class="k">p</span> {
+  <span class="p2">color</span>: <span class="v">blue</span> <span class="k">!important</span>;  <span class="cm">/* Bu qalib gəlir! */</span>
+}
+
+<span class="k">#xususi</span> {
+  <span class="p2">color</span>: <span class="v">red</span>;  <span class="cm">/* ID güclüdür, amma !important-u aşa bilmir */</span>
+}</pre>
+                </div>
+
+                <div class="warn">
+                    <div class="warn-t">⚠️ Məsləhət</div>
+                    <p><code>!important</code> istifadə etmək pis vərdişdir. Onu yalnız <strong>heç bir başqa yol
+                            olmadıqda</strong> istifadə edin. Əvvəlcə seçicinin gücünü artırmağa çalışın.</p>
+                </div>
+
+                <div class="info" style="border-left-color: var(--a3)">
+                    <div class="info-t" style="color:var(--a3)">🎉 Part 1 tamamlandı!</div>
+                    <p>Bu hissədə CSS-in nə olduğunu, necə yazıldığını, seçicilərin növlərini və stillərin üstünlük
+                        qaydalarını öyrəndiniz. Növbəti hissədə (<strong>Part 2</strong>) Box Model, rənglər, arxa
+                        planlar və kölgələri öyrənəcəksiniz!</p>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        window.addEventListener('scroll', () => { const s = document.documentElement.scrollTop, h = document.documentElement.scrollHeight - document.documentElement.clientHeight; document.getElementById('prog').style.width = (s / h * 100) + '%' });
+        const secs = document.querySelectorAll('.sec'), nls = document.querySelectorAll('#sb .nl');
+        const obs = new IntersectionObserver(entries => { entries.forEach(e => { if (e.isIntersecting) { nls.forEach(l => l.classList.remove('active')); const a = document.querySelector(`#sb .nl[href="#${e.target.id}"]`); if (a) a.classList.add('active') } }) }, { threshold: 0.15 });
+        secs.forEach(s => obs.observe(s));
+        function cp(btn) { navigator.clipboard.writeText(btn.closest('.code-box').querySelector('pre').innerText).then(() => { btn.textContent = '✓ kopyalandı'; setTimeout(() => btn.textContent = 'copy', 2000) }) }
+    </script>
+</body>
+
+</html>

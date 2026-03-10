@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="az">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Dərslik — Part 5: Grid, Transition, Animation, Transform</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Sora:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg: #05070a;
+            --s1: #0b0e14;
+            --s2: #141922;
+            --s3: #1c2533;
+            --border: #1e293b;
+            --a1: #10b981;
+            --a2: #8b5cf6;
+            --a3: #0ea5e9;
+            --a4: #f59e0b;
+            --a5: #ef4444;
+            --text: #f8fafc;
+            --t2: #94a3b8;
+            --t3: #475569;
+            --sw: 300px
+        }
+
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            font-family: 'Sora', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            display: flex;
+            min-height: 100vh
+        }
+
+        #sb {
+            width: var(--sw);
+            min-height: 100vh;
+            background: var(--s1);
+            border-right: 1px solid var(--border);
+            position: fixed;
+            top: 0;
+            left: 0;
+            overflow-y: auto;
+            z-index: 100
+        }
+
+        .sb-top {
+            padding: 24px 20px;
+            border-bottom: 1px solid var(--border);
+            background: var(--s1);
+            position: sticky;
+            top: 0;
+            z-index: 10
+        }
+
+        .sb-logo {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 15px;
+            font-weight: 800;
+            color: var(--a1);
+            display: flex;
+            align-items: center;
+            gap: 8px
+        }
+
+        .sb-logo span {
+            color: var(--text)
+        }
+
+        .nc {
+            padding: 12px 0
+        }
+
+        .nc-t {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--t3);
+            padding: 0 20px;
+            margin-bottom: 6px;
+            font-weight: 700
+        }
+
+        .nl {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 7px 20px;
+            color: var(--t2);
+            text-decoration: none;
+            font-size: 13px;
+            border-left: 3px solid transparent;
+            transition: 0.2s
+        }
+
+        .nl:hover {
+            color: var(--text);
+            background: var(--s2);
+            border-left-color: var(--a1)
+        }
+
+        .nl.active {
+            color: var(--a1);
+            background: rgba(16, 185, 129, 0.08);
+            border-left-color: var(--a1);
+            font-weight: 600
+        }
+
+        .nn {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            color: var(--t3);
+            width: 20px
+        }
+
+        #main {
+            margin-left: var(--sw);
+            flex: 1;
+            padding-bottom: 120px
+        }
+
+        .hero {
+            padding: 70px 60px 50px;
+            border-bottom: 1px solid var(--border);
+            background: radial-gradient(circle at 80% 20%, rgba(16, 185, 129, 0.12), transparent 50%), var(--bg)
+        }
+
+        .h-tag {
+            display: inline-block;
+            padding: 4px 14px;
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.25);
+            color: var(--a1);
+            font-size: 11px;
+            font-weight: 700;
+            border-radius: 100px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 16px
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            font-weight: 900;
+            letter-spacing: -2.5px;
+            line-height: 1.05;
+            margin-bottom: 14px
+        }
+
+        .hero h1 em {
+            font-style: normal;
+            color: var(--a1)
+        }
+
+        .hero p {
+            font-size: 17px;
+            color: var(--t2);
+            max-width: 620px;
+            line-height: 1.7;
+            font-weight: 300
+        }
+
+        .content {
+            padding: 0 60px
+        }
+
+        .sec {
+            padding: 60px 0 30px;
+            border-bottom: 1px solid var(--border)
+        }
+
+        .sec-num {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            color: var(--a1);
+            margin-bottom: 10px;
+            display: block;
+            font-weight: 700
+        }
+
+        .sec h2 {
+            font-size: 30px;
+            font-weight: 900;
+            letter-spacing: -1px;
+            margin-bottom: 16px
+        }
+
+        .p {
+            font-size: 15.5px;
+            color: var(--t2);
+            line-height: 1.85;
+            margin-bottom: 18px;
+            max-width: 780px
+        }
+
+        .p strong {
+            color: var(--text)
+        }
+
+        .p code {
+            background: var(--s2);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 13px;
+            color: var(--a4)
+        }
+
+        .info {
+            background: var(--s1);
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--a1);
+            border-radius: 10px;
+            padding: 20px 24px;
+            margin: 20px 0
+        }
+
+        .info-t {
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            color: var(--a1);
+            margin-bottom: 6px;
+            letter-spacing: 1px
+        }
+
+        .info p {
+            font-size: 14.5px;
+            color: var(--t2);
+            line-height: 1.7
+        }
+
+        .warn {
+            background: rgba(245, 158, 11, 0.04);
+            border: 1px solid rgba(245, 158, 11, 0.15);
+            border-left: 4px solid var(--a4);
+            border-radius: 10px;
+            padding: 20px 24px;
+            margin: 20px 0
+        }
+
+        .warn-t {
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            color: var(--a4);
+            margin-bottom: 6px;
+            letter-spacing: 1px
+        }
+
+        .warn p {
+            font-size: 14.5px;
+            color: var(--t2);
+            line-height: 1.7
+        }
+
+        .code-box {
+            background: #080b11;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 20px 0
+        }
+
+        .code-h {
+            padding: 10px 18px;
+            background: var(--s2);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border)
+        }
+
+        .code-t {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            color: var(--t3);
+            text-transform: uppercase;
+            letter-spacing: 1px
+        }
+
+        .cbtn {
+            background: var(--s3);
+            border: 1px solid var(--border);
+            color: var(--t2);
+            font-size: 10px;
+            padding: 3px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: 0.2s
+        }
+
+        .cbtn:hover {
+            background: var(--a1);
+            color: #fff
+        }
+
+        pre {
+            padding: 20px 22px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 13.5px;
+            line-height: 1.75;
+            overflow-x: auto
+        }
+
+        .k {
+            color: #c084fc
+        }
+
+        .p2 {
+            color: #fbbf24
+        }
+
+        .v {
+            color: #38bdf8
+        }
+
+        .cm {
+            color: #475569;
+            font-style: italic
+        }
+
+        .tg {
+            color: #86efac
+        }
+
+        .preview {
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 20px 0
+        }
+
+        .pv-h {
+            padding: 8px 16px;
+            background: var(--s2);
+            font-size: 10px;
+            color: var(--a3);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 1px solid var(--border)
+        }
+
+        .pv-b {
+            padding: 30px;
+            background: #fff;
+            color: #333
+        }
+
+        #prog {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--a1), var(--a2));
+            z-index: 1000;
+            width: 0
+        }
+
+        /* Interactive demos */
+        .demo-box {
+            width: 80px;
+            height: 80px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 700;
+            color: white;
+            cursor: pointer
+        }
+
+        .hover-grow {
+            background: #8b5cf6;
+            transition: transform 0.3s, background 0.3s
+        }
+
+        .hover-grow:hover {
+            transform: scale(1.3);
+            background: #a78bfa
+        }
+
+        .hover-round {
+            background: #0ea5e9;
+            transition: border-radius 0.5s
+        }
+
+        .hover-round:hover {
+            border-radius: 50%
+        }
+
+        .hover-shadow {
+            background: #10b981;
+            transition: box-shadow 0.3s
+        }
+
+        .hover-shadow:hover {
+            box-shadow: 0 10px 30px rgba(16, 185, 129, 0.5)
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                transform: scale(1)
+            }
+
+            50% {
+                transform: scale(1.15)
+            }
+        }
+
+        .anim-pulse {
+            background: #ef4444;
+            animation: pulse 1.5s infinite
+        }
+
+        @keyframes spin {
+            from {
+                transform: rotate(0deg)
+            }
+
+            to {
+                transform: rotate(360deg)
+            }
+        }
+
+        .anim-spin {
+            background: #f59e0b;
+            animation: spin 2s linear infinite
+        }
+
+        @keyframes slide {
+            0% {
+                transform: translateX(0)
+            }
+
+            50% {
+                transform: translateX(60px)
+            }
+
+            100% {
+                transform: translateX(0)
+            }
+        }
+
+        .anim-slide {
+            background: #8b5cf6;
+            animation: slide 2s ease-in-out infinite
+        }
+    </style>
+</head>
+
+<body>
+    <div id="prog"></div>
+    <nav id="sb">
+        <div class="sb-top">
+            <div class="sb-logo"><svg width="22" height="22" viewBox="0 0 100 100" fill="none">
+                    <rect width="100" height="100" rx="22" fill="#10b981" />
+                    <path d="M30 30H70V42H40V50H65V62H40V70H30V30Z" fill="white" />
+                </svg><span>CSS Dərslik</span></div>
+        </div>
+        <div class="nc">
+            <div class="nc-t">Kurs Planı</div>
+            <a class="nl" href="index1.html"><span class="nn">01</span>CSS nədir? Əsaslar</a>
+            <a class="nl" href="index2.html"><span class="nn">02</span>Box Model & Rənglər</a>
+            <a class="nl" href="index3.html"><span class="nn">03</span>Şrift, Ölçü, Dəyişən</a>
+            <a class="nl" href="index4.html"><span class="nn">04</span>Display, Position, Flex</a>
+            <a class="nl active" href="index5.html"><span class="nn">05</span>Grid & Animasiya</a>
+        </div>
+        <div class="nc">
+            <div class="nc-t">Bu Hissədə</div>
+            <a class="nl" href="#s1"><span class="nn">·</span>CSS Grid nədir?</a>
+            <a class="nl" href="#s2"><span class="nn">·</span>Grid sətir və sütunlar</a>
+            <a class="nl" href="#s3"><span class="nn">·</span>auto-fit / minmax</a>
+            <a class="nl" href="#s4"><span class="nn">·</span>Transition (keçid)</a>
+            <a class="nl" href="#s5"><span class="nn">·</span>Transform (çevirmə)</a>
+            <a class="nl" href="#s6"><span class="nn">·</span>Animation (animasiya)</a>
+            <a class="nl" href="#s7"><span class="nn">·</span>@keyframes</a>
+            <a class="nl" href="#s8"><span class="nn">·</span>Kurs sonu</a>
+        </div>
+    </nav>
+
+    <main id="main">
+        <div class="hero">
+            <div class="h-tag">Part 5 / 5 — Son hissə</div>
+            <h1>Grid, Transition və <em>Animation</em></h1>
+            <p>Mürəkkəb düzən sistemini (Grid), rəvan keçidləri (Transition), çevirmələri (Transform) və canlandırmaları
+                (Animation) öyrənəcəksiniz.</p>
+        </div>
+        <div class="content">
+
+            <!-- GRID NƏDİR -->
+            <div class="sec" id="s1"><span class="sec-num">BÖLMƏ 01</span>
+                <h2>CSS Grid nədir?</h2>
+                <p class="p">CSS Grid elementləri <strong>cədvəl kimi</strong> — həm sətir, həm sütun üzrə eyni anda
+                    yerləşdirməyə imkan verir. Flexbox yalnız bir istiqamətdə (sətir VƏ YA sütun) işləyir, Grid isə
+                    <strong>hər iki istiqamətdə</strong> eyni anda işləyir.</p>
+                <div class="info">
+                    <div class="info-t">💡 Fərq</div>
+                    <p><strong>Flexbox</strong> = Bir sətirdə düzən (məs: navbar linklərini yan-yana qoymaq).<br>
+                        <strong>Grid</strong> = Cədvəl şəklində düzən (məs: foto qalereyası, dashboard kartları).
+                    </p>
+                </div>
+                <div class="code-box">
+                    <div class="code-h"><span class="code-t">Grid-i aktivləşdirmək</span><button class="cbtn"
+                            onclick="cp(this)">copy</button></div>
+                    <pre><span class="k">.container</span> {
+  <span class="p2">display</span>: <span class="v">grid</span>;
+}</pre>
+                </div>
+            </div>
+
+            <!-- GRID SƏTİR VƏ SÜTUNLAR -->
+            <div class="sec" id="s2"><span class="sec-num">BÖLMƏ 02</span>
+                <h2>Grid sətir və sütunları təyin etmək</h2>
+                <p class="p"><code>grid-template-columns</code> ilə sütunları, <code>grid-template-rows</code> ilə
+                    sətirləri müəyyən edirsiniz.</p>
+                <div class="code-box">
+                    <div class="code-h"><span class="code-t">Sütun və sətir</span><button class="cbtn"
+                            onclick="cp(this)">copy</button></div>
+                    <pre><span class="cm">/* 3 bərabər sütun */</span>
+<span class="k">.grid1</span> {
+  <span class="p2">display</span>: <span class="v">grid</span>;
+  <span class="p2">grid-template-columns</span>: <span class="v">1fr 1fr 1fr</span>; <span class="cm">/* fr = "fraksiya" (bərabər hissə) */</span>
+  <span class="p2">gap</span>: <span class="v">15px</span>;                     <span class="cm">/* Xanalar arası boşluq */</span>
+}
+
+<span class="cm">/* Fərqli ölçülü sütunlar */</span>
+<span class="k">.grid2</span> {
+  <span class="p2">display</span>: <span class="v">grid</span>;
+  <span class="p2">grid-template-columns</span>: <span class="v">200px 1fr 1fr</span>; <span class="cm">/* Sol sütun sabit, digərləri bərabər */</span>
+}
+
+<span class="cm">/* repeat() ilə qısaltma */</span>
+<span class="k">.grid3</span> {
+  <span class="p2">grid-template-columns</span>: <span class="v">repeat(4, 1fr)</span>; <span class="cm">/* 4 bərabər sütun */</span>
+}</pre>
+                </div>
+                <div class="preview">
+                    <div class="pv-h">👁 3 sütunlu Grid</div>
+                    <div class="pv-b">
+                        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px">
+                            <div
+                                style="background:#8b5cf6;color:white;padding:20px;border-radius:6px;text-align:center;font-size:13px;font-weight:700">
+                                1</div>
+                            <div
+                                style="background:#0ea5e9;color:white;padding:20px;border-radius:6px;text-align:center;font-size:13px;font-weight:700">
+                                2</div>
+                            <div
+                                style="background:#10b981;color:white;padding:20px;border-radius:6px;text-align:center;font-size:13px;font-weight:700">
+                                3</div>
+                            <div
+                                style="background:#f59e0b;color:white;padding:20px;border-radius:6px;text-align:center;font-size:13px;font-weight:700">
+                                4</div>
+                            <div
+                                style="background:#ef4444;color:white;padding:20px;border-radius:6px;text-align:center;font-size:13px;font-weight:700">
+                                5</div>
+                            <div
+                                style="background:#f472b6;color:white;padding:20px;border-radius:6px;text-align:center;font-size:13px;font-weight:700">
+                                6</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AUTO-FIT -->
+            <div class="sec" id="s3"><span class="sec-num">BÖLMƏ 03</span>
+                <h2>Responsive Grid: auto-fit + minmax</h2>
+                <p class="p">Media query yazmadan <strong>avtomatik responsive</strong> kart dizaynı qurmağın ən qısa
+                    yolu:</p>
+                <div class="code-box">
+                    <div class="code-h"><span class="code-t">Auto-fit resept</span><button class="cbtn"
+                            onclick="cp(this)">copy</button></div>
+                    <pre><span class="k">.kartlar</span> {
+  <span class="p2">display</span>: <span class="v">grid</span>;
+  <span class="p2">grid-template-columns</span>: <span class="v">repeat(auto-fit, minmax(200px, 1fr))</span>;
+  <span class="p2">gap</span>: <span class="v">20px</span>;
+}
+<span class="cm">/* Hər kart minimum 200px olacaq.
+   Ekran daraldıqda avtomatik alt sətirə keçəcək! */</span></pre>
+                </div>
+            </div>
+
+            <!-- TRANSİTION -->
+            <div class="sec" id="s4"><span class="sec-num">BÖLMƏ 04</span>
+                <h2>Transition — Rəvan Keçid</h2>
+                <p class="p"><code>transition</code> bir xüsusiyyətin dəyişməsini <strong>rəvan</strong> (yavaş-yavaş)
+                    etmək üçün istifadə olunur. Məsələn, rəngin ani deyil, yavaş dəyişməsi.</p>
+                <div class="code-box">
+                    <div class="code-h"><span class="code-t">Transition nümunələri</span><button class="cbtn"
+                            onclick="cp(this)">copy</button></div>
+                    <pre><span class="k">.btn</span> {
+  <span class="p2">background</span>: <span class="v">blue</span>;
+  <span class="p2">transition</span>: <span class="v">background 0.3s ease</span>;  <span class="cm">/* 0.3 saniyədə dəyişsin */</span>
+}
+<span class="k">.btn:hover</span> {
+  <span class="p2">background</span>: <span class="v">red</span>;  <span class="cm">/* Hover-da rəng rəvan dəyişəcək */</span>
+}
+
+<span class="cm">/* Bir neçə xüsusiyyəti birlikdə */</span>
+<span class="k">.kart</span> {
+  <span class="p2">transition</span>: <span class="v">transform 0.3s, box-shadow 0.3s</span>;
+}
+<span class="k">.kart:hover</span> {
+  <span class="p2">transform</span>: <span class="v">translateY(-5px)</span>;
+  <span class="p2">box-shadow</span>: <span class="v">0 10px 20px rgba(0,0,0,0.2)</span>;
+}
+
+<span class="cm">/* Bütün xüsusiyyətlər üçün */</span>
+<span class="k">.qutu</span> { <span class="p2">transition</span>: <span class="v">all 0.3s ease</span>; }</pre>
+                </div>
+                <div class="preview">
+                    <div class="pv-h">👁 Mouse-u üzərinə gətir</div>
+                    <div class="pv-b" style="display:flex;gap:20px;flex-wrap:wrap">
+                        <div class="demo-box hover-grow">Böyü</div>
+                        <div class="demo-box hover-round">Dairə</div>
+                        <div class="demo-box hover-shadow">Kölgə</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TRANSFORM -->
+            <div class="sec" id="s5"><span class="sec-num">BÖLMƏ 05</span>
+                <h2>Transform — Çevirmə, Böyütmə, Sürüşdürmə</h2>
+                <p class="p"><code>transform</code> elementi fırlatmaq, böyütmək, kiçiltmək və ya yerini dəyişmək üçün
+                    istifadə olunur.</p>
+                <div class="code-box">
+                    <div class="code-h"><span class="code-t">Transform növləri</span><button class="cbtn"
+                            onclick="cp(this)">copy</button></div>
+                    <pre><span class="cm">/* Fırlatmaq */</span>
+<span class="k">.firla</span> { <span class="p2">transform</span>: <span class="v">rotate(45deg)</span>; }    <span class="cm">/* 45 dərəcə fırlat */</span>
+
+<span class="cm">/* Böyütmək / Kiçiltmək */</span>
+<span class="k">.boyut</span> { <span class="p2">transform</span>: <span class="v">scale(1.5)</span>; }      <span class="cm">/* 1.5 qat böyüt */</span>
+<span class="k">.kicilt</span> { <span class="p2">transform</span>: <span class="v">scale(0.5)</span>; }     <span class="cm">/* Yarısı qədər kiçilt */</span>
+
+<span class="cm">/* Yuxarı-aşağı, sağ-sol sürüşdürmək */</span>
+<span class="k">.surusdir</span> { <span class="p2">transform</span>: <span class="v">translateX(50px)</span>; }  <span class="cm">/* Sağa 50px */</span>
+<span class="k">.yukari</span> { <span class="p2">transform</span>: <span class="v">translateY(-20px)</span>; }   <span class="cm">/* Yuxarı 20px */</span>
+
+<span class="cm">/* Əymək */</span>
+<span class="k">.ey</span> { <span class="p2">transform</span>: <span class="v">skewX(10deg)</span>; }
+
+<span class="cm">/* Bir neçəsini birlikdə */</span>
+<span class="k">.mix</span> { <span class="p2">transform</span>: <span class="v">rotate(10deg) scale(1.2)</span>; }</pre>
+                </div>
+                <div class="preview">
+                    <div class="pv-h">👁 Transform nəticələri</div>
+                    <div class="pv-b" style="display:flex;gap:30px;align-items:center;flex-wrap:wrap;padding:40px">
+                        <div
+                            style="width:60px;height:60px;background:#8b5cf6;border-radius:8px;transform:rotate(45deg);display:flex;align-items:center;justify-content:center;color:white;font-size:10px;font-weight:700">
+                            45°</div>
+                        <div
+                            style="width:60px;height:60px;background:#0ea5e9;border-radius:8px;transform:scale(1.3);display:flex;align-items:center;justify-content:center;color:white;font-size:10px;font-weight:700">
+                            1.3x</div>
+                        <div
+                            style="width:60px;height:60px;background:#10b981;border-radius:8px;transform:skewX(15deg);display:flex;align-items:center;justify-content:center;color:white;font-size:10px;font-weight:700">
+                            skew</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ANİMATİON -->
+            <div class="sec" id="s6"><span class="sec-num">BÖLMƏ 06</span>
+                <h2>Animation — Davamlı Canlandırma</h2>
+                <p class="p"><code>transition</code> yalnız hover kimi hadisələrdə işləyir. Əgər element <strong>daim
+                        hərəkət etməlidirsə</strong>, <code>animation</code> istifadə olunur.</p>
+                <div class="code-box">
+                    <div class="code-h"><span class="code-t">Animation istifadəsi</span><button class="cbtn"
+                            onclick="cp(this)">copy</button></div>
+                    <pre><span class="k">.element</span> {
+  <span class="p2">animation-name</span>: <span class="v">donme</span>;          <span class="cm">/* Animasiyanın adı */</span>
+  <span class="p2">animation-duration</span>: <span class="v">2s</span>;          <span class="cm">/* Müddəti */</span>
+  <span class="p2">animation-iteration-count</span>: <span class="v">infinite</span>; <span class="cm">/* Sonsuz təkrarlansın */</span>
+}
+
+<span class="cm">/* Qısaltma: */</span>
+<span class="k">.element</span> {
+  <span class="p2">animation</span>: <span class="v">donme 2s linear infinite</span>;
+}</pre>
+                </div>
+                <div class="preview">
+                    <div class="pv-h">👁 Canlı animasiyalar</div>
+                    <div class="pv-b" style="display:flex;gap:25px;flex-wrap:wrap">
+                        <div class="demo-box anim-pulse">Pulse</div>
+                        <div class="demo-box anim-spin">Spin</div>
+                        <div class="demo-box anim-slide">Slide</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- KEYFRAMES -->
+            <div class="sec" id="s7"><span class="sec-num">BÖLMƏ 07</span>
+                <h2>@keyframes — Animasiya ssenarisi</h2>
+                <p class="p"><code>@keyframes</code> animasiyanın <strong>addımlarını</strong> (başdan sona nə baş
+                    verəcəyini) yazmaq üçün istifadə olunur.</p>
+                <div class="code-box">
+                    <div class="code-h"><span class="code-t">@keyframes nümunələri</span><button class="cbtn"
+                            onclick="cp(this)">copy</button></div>
+                    <pre><span class="cm">/* Sadə: başdan sona */</span>
+<span class="k">@keyframes</span> <span class="v">boyuma</span> {
+  <span class="k">from</span> { <span class="p2">transform</span>: <span class="v">scale(1)</span>; }
+  <span class="k">to</span>   { <span class="p2">transform</span>: <span class="v">scale(1.5)</span>; }
+}
+
+<span class="cm">/* Mürəkkəb: faizlərlə addımlar */</span>
+<span class="k">@keyframes</span> <span class="v">rengDeyis</span> {
+  <span class="k">0%</span>   { <span class="p2">background</span>: <span class="v">red</span>; }
+  <span class="k">25%</span>  { <span class="p2">background</span>: <span class="v">yellow</span>; }
+  <span class="k">50%</span>  { <span class="p2">background</span>: <span class="v">green</span>; }
+  <span class="k">75%</span>  { <span class="p2">background</span>: <span class="v">blue</span>; }
+  <span class="k">100%</span> { <span class="p2">background</span>: <span class="v">red</span>; }
+}
+
+<span class="k">.rengli</span> {
+  <span class="p2">animation</span>: <span class="v">rengDeyis 4s infinite</span>;
+}</pre>
+                </div>
+            </div>
+
+            <!-- KURS SONU -->
+            <div class="sec" id="s8"><span class="sec-num">BÖLMƏ 08</span>
+                <h2>🎓 Kurs tamamlandı!</h2>
+                <p class="p">Təbriklər! Siz CSS-in əsas mövzularını sıfırdan öyrəndiniz. Bu 5 hissədə keçdiyiniz
+                    mövzuların xülasəsi:</p>
+                <div class="info">
+                    <div class="info-t">📚 Keçilən mövzular</div>
+                    <p>
+                        <strong>Part 1:</strong> CSS nədir, sintaksis, seçicilər, cascade, specificity<br>
+                        <strong>Part 2:</strong> Box Model, margin/padding/border, rənglər, gradient, kölgə<br>
+                        <strong>Part 3:</strong> Şriftlər, ölçü vahidləri (px/rem/em/vh), CSS dəyişənləri<br>
+                        <strong>Part 4:</strong> Display, position, Flexbox (justify, align, gap)<br>
+                        <strong>Part 5:</strong> CSS Grid, transition, transform, animation, @keyframes
+                    </p>
+                </div>
+                <div class="info" style="border-left-color:#10b981;background:rgba(16,185,129,0.05)">
+                    <div class="info-t" style="color:#10b981">🚀 Növbəti addımlar</div>
+                    <p>Öyrənməyə davam etmək üçün: <strong>Responsive Design (Media Queries)</strong>,
+                        <strong>Pseudo-class/elements</strong>, <strong>CSS Frameworks (Tailwind, Bootstrap)</strong> və
+                        <strong>SCSS</strong> mövzularına keçin.</p>
+                </div>
+            </div>
+
+        </div>
+    </main>
+    <script>
+        window.addEventListener('scroll', () => { const s = document.documentElement.scrollTop, h = document.documentElement.scrollHeight - document.documentElement.clientHeight; document.getElementById('prog').style.width = (s / h * 100) + '%' });
+        const secs = document.querySelectorAll('.sec'), nls = document.querySelectorAll('#sb .nl');
+        const obs = new IntersectionObserver(entries => { entries.forEach(e => { if (e.isIntersecting) { nls.forEach(l => l.classList.remove('active')); const a = document.querySelector(`#sb .nl[href="#${e.target.id}"]`); if (a) a.classList.add('active') } }) }, { threshold: 0.15 });
+        secs.forEach(s => obs.observe(s));
+        function cp(btn) { navigator.clipboard.writeText(btn.closest('.code-box').querySelector('pre').innerText).then(() => { btn.textContent = '✓ kopyalandı'; setTimeout(() => btn.textContent = 'copy', 2000) }) }
+    </script>
+</body>
+
+</html>
